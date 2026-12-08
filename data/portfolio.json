@@ -1,5 +1,14 @@
 [
     {
+        "titre": "Construction d'une résidence sénior",
+        "description": "Métrés Gros Oeuvre",
+        "image": "assets/medias/portfolio/JardinsDeGratentour.png",
+        "adresse": "38 bis Rue Flavien et Geneviève Pascal - 31150 GRATENTOUR",
+        "surface": "Surface SHOB : 875 m²",
+        "categorie": "metres-seuls"
+    },
+
+    {
         "titre": "Création d'un bassin et réhabilitation",
         "description": "Métrés Gros Oeuvre / VRD / Curage démolition",
         "image": "assets/medias/portfolio/BassinT&G.png",
