@@ -13,8 +13,6 @@
     color: var(--color-primary);
     margin-bottom: 10px;
     font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
 }
 
 .savoir-plus {
@@ -27,7 +25,7 @@
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(280px, 1fr));
+    grid-template-columns: repeat(4, 1fr);
     gap: 30px;
     max-width: 1200px;
     margin: 0 auto;
@@ -49,40 +47,46 @@
 }
 
 .service-item:hover img {
-    transform: scale(1.1);
+    transform: scale(1.04);
 }
 
+/* Titre toujours visible, le détail apparaît au survol */
 .service-overlay {
     position: absolute;
     inset: 0;
-    background: rgba(13, 44, 84, 0.85);
-    color: var(--color-blanc);
-    opacity: 0;
-    visibility: hidden;
-    padding: 20px;
     display: flex;
-    flex-direction:column ;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    transition: opacity 0.5s ease, visibility 0.5s ease;
-}
-
-.service-item:hover .service-overlay {
-    opacity: 1;
-    visibility: visible;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0, 34, 68, 0.95), rgba(0, 34, 68, 0.75) 45%, rgba(0, 34, 68, 0.1));
+    color: var(--color-blanc);
+    text-align: left;
 }
 
 .service-overlay h3 {
-    font-size: 1.3rem;
-    color: var(--color-secondary);
-    margin-bottom: 10px;
+    font-size: 1.15rem;
+    line-height: 1.3;
 }
 
 .service-overlay p {
     font-size: 0.95rem;
     line-height: 1.4;
-    max-width: 90%;
+    margin-top: 8px;
+}
+
+@media (hover: hover) {
+    .service-overlay p {
+        max-height: 0;
+        margin-top: 0;
+        opacity: 0;
+        transition: max-height 0.4s ease, opacity 0.4s ease, margin-top 0.4s ease;
+    }
+
+    .service-item:hover .service-overlay p {
+        max-height: 140px;
+        margin-top: 8px;
+        opacity: 1;
+    }
 }
 
 .cta-services {
@@ -94,27 +98,6 @@
     color: var(--color-tertiary);
     font-size: 1.1rem;
     margin-bottom: 15px;
-}
-
-.btn-services {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--color-primary) , var(--color-secondary));
-    color: var(--color-blanc);
-    padding: 12px 28px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: 600;
-    letter-spacing: 0.5px;
-    border: 2px solid rgba(255, 255, 255, 0.4);
-    transition: all 0.3s ease;
-}
-
-.btn-services:hover {
-    background: linear-gradient(135deg, var(--color-secondary) , var(--color-accent));
-    transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.8);
-    color: var(--color-tertiary);
-    box-shadow: 0 10px 25px rgba(217, 164, 65, 0.4);
 }
 
 /* Responsive tablette */

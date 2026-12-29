@@ -1,7 +1,7 @@
 <!-- 
 ==============================================
 = contact.html
-= Crée par Jean-Baptiste TISSOT
+= Créée par Jean-Baptiste TISSOT
 = FORMULAIRE DE CONTACT
 ==============================================
 -->
@@ -11,45 +11,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contactez TME - Tissot Métrés & Economie pour un devis, une estimation ou une vérification de devis dans le Bassin Toulousain.">
-    <title>Contact - TME - Tissot Métrés & Economie</title>
+    <title>Contact et devis de métrés près de Toulouse | TME</title>
+    <meta name="description" content="Contactez TME - Tissot Métrés &amp; Economie pour un devis de métrés, un chiffrage ou une mission d'économie de la construction dans le Bassin Toulousain.">
 
     <!--Balise canonique pour spécifier l'URL de référence de cette page-->
     <link rel="canonical" href="https://tissot-tme.fr/contact.html">
 
+    <!-- Icônes et couleur du navigateur -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="assets/medias/logo/icone-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/medias/logo/icone-192.png">
+    <link rel="manifest" href="manifest/manifest.json">
+    <meta name="theme-color" content="#2E4A66">
+
+    <!-- Première page de la visite : affiche l'écran de chargement -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (!sessionStorage.getItem("tmeVisite")) {
+                sessionStorage.setItem("tmeVisite", "1");
+                document.documentElement.classList.add("chargement");
+            }
+        } catch (e) {}
+    </script>
+
     <!--Lien vers les feuilles de style -->
+    <link rel="preload" href="assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
 
     <!-- Balises Open Graph / Twitter Card pour le partage sur réseaux sociaux -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Contact - TME - Tissot Métrés & Economie">
-    <meta property="og:description" content="Contactez TME pour un devis, une estimation ou une vérification de devis dans le Bassin Toulousain.">
-    <meta property="og:image" content="https://tissot-tme.fr/assets/medias/logo/Logo%20Negatif.png">
+    <meta property="og:site_name" content="TME - Tissot Métrés &amp; Economie">
+    <meta property="og:title" content="Contact et devis de métrés près de Toulouse | TME">
+    <meta property="og:description" content="Contactez TME - Tissot Métrés &amp; Economie pour un devis de métrés, un chiffrage ou une mission d'économie de la construction dans le Bassin Toulousain.">
+    <meta property="og:image" content="https://tissot-tme.fr/assets/medias/logo/partage-tme.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://tissot-tme.fr/contact.html">
     <meta property="og:locale" content="fr_FR">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Contact - TME - Tissot Métrés & Economie">
-    <meta name="twitter:description" content="Contactez TME pour un devis, une estimation ou une vérification de devis dans le Bassin Toulousain.">
-    <meta name="twitter:image" content="https://tissot-tme.fr/assets/medias/logo/Logo%20Negatif.png">
 
-    <!-- Données structurée pour référencement Google -->
+    <!-- Données structurées pour référencement Google -->
     <script type="application/ld+json">
     {
-    "@context": "https://schema.org",
-    "@type": "ContactPage",
-    "name": "Contact TME - Tissot Métrés & Économie",
-    "url": "https://tissot-tme.fr/contact.html",
-    "mainEntity": {
-        "@type": "ContactPoint",
-        "telephone": "+33 6 59 41 38 79",
-        "contactType": "Customer Support",
-        "email": "tissot.tme@gmail.com",
-        "areaServed": ["Haute-Garonne", "Gers", "Tarn-et-Garonne", "Tarn"],
-        "availableLanguage": "fr"
-    }
+        "@context": "https://schema.org",
+        "@type": "ContactPage",
+        "name": "Contact TME - Tissot Métrés & Economie",
+        "url": "https://tissot-tme.fr/contact.html",
+        "mainEntity": {
+            "@type": "ProfessionalService",
+            "@id": "https://tissot-tme.fr/#entreprise",
+            "name": "TME - Tissot Métrés & Economie",
+            "url": "https://tissot-tme.fr/",
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+33659413879",
+                "contactType": "customer service",
+                "email": "tissot.tme@gmail.com",
+                "areaServed": "FR",
+                "availableLanguage": "fr"
+            }
+        }
     }
     </script>
-
 </head>
 
 <body>
@@ -57,56 +81,29 @@
 
     <!-- Contenu principal de la page -->
     <main class="contact-page">
-        <h1 class="titre-page">Formulaire de contact</h1>
-        <p>Remplissez le formulaire ci-dessous et je vous répondrai rapidement</p>
-        <p>Les éléments avec la mention * sont obligatoires</p>
+        <h1 class="titre-page">Me contacter</h1>
+        <p>Un projet à métrer ou à chiffrer ? Appelez-moi, écrivez-moi ou remplissez le formulaire, je vous répondrai rapidement.</p>
 
-        <!-- NOUVEAU FORMULAIRE AVEC GOOGLE FORMS pour gestion gmail-->
-        <div class="iframe-container">
-            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSc_mRXh4il-ETzQEoVGgodglGU6Ma3fGUK7DgQ8wa8ssB8yTA/viewform?embedded=true" width="640" height="1109" frameborder="0" marginheight="0" marginwidth="0">Chargement…</iframe>
+        <!-- Coordonnées directes -->
+        <ul class="contact-direct">
+            <li><a href="tel:+33659413879"><span>Téléphone</span>06 59 41 38 79</a></li>
+            <li><a href="mailto:tissot.tme@gmail.com"><span>E-mail</span>tissot.tme@gmail.com</a></li>
+        </ul>
+
+        <!-- Formulaire Google Forms, chargé après accord (voir assets/js/cookies.js) -->
+        <h2>Formulaire de contact</h2>
+        <div class="iframe-container google-contenu" data-src="https://docs.google.com/forms/d/e/1FAIpQLSc_mRXh4il-ETzQEoVGgodglGU6Ma3fGUK7DgQ8wa8ssB8yTA/viewform?embedded=true" data-titre="Formulaire de contact TME">
+            <div class="google-attente">
+                <p>Le formulaire est fourni par Google Forms, qui peut déposer des cookies.</p>
+                <button type="button" class="btn-services" data-afficher-google>Afficher le formulaire</button>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSc_mRXh4il-ETzQEoVGgodglGU6Ma3fGUK7DgQ8wa8ssB8yTA/viewform" target="_blank" rel="noopener noreferrer">Ouvrir le formulaire dans un nouvel onglet</a>
+            </div>
         </div>
-
-        <!-- ANCIEN FORMULAIRE FONCTIONNANT EN PHP UNIQUEMENT 
-        <form id="contactForm" action="forms/sendmail.php" method="post">
-            <div class="form-group">
-                <label for="name">Nom & Prénom*</label>
-                <input type="text" name="name" id="name" placeholder="Votre nom et prénom" required>
-            </div>
-
-            <div class="form-group">
-                <label for="company">Société*</label>
-                <input type="text" name="company" id="company" placeholder="Nom de votre société" required>
-            </div>
-
-            <div class="form-group">
-                <label for="email">Email*</label>
-                <input type="email" name="email" id="email" placeholder="votre@email.com" required>
-            </div>
-
-            <div class="form-group">
-                <label for="subject">Sujet*</label>
-                <input type="text" name="subject" id="subject" placeholder="Sujet de votre demande" required>
-            </div>
-
-            <div class="form-group">
-                <label for="message">Votre message</label>
-                <textarea name="message" id="message" rows="5" placeholder="Votre message..."></textarea>
-            </div>
-
-            <div class="form-group checkbox-group">
-                <input type="checkbox" name="consent" id="consent" required>
-                <label for="consent">J'accepte d'être contacté par TME - Tissot Métrés & Economie* </label>
-            </div>
-
-            <button type="submit" class="btn-submit">Envoyer</button>
-        </form>
-        -->
-
     </main>
 
     <div data-include="partials/footer.html"></div>
 
-    <!-- <script src="assets/js/form.js"></script> -->
+    <script src="assets/js/cookies.js" defer></script>
     <script src="assets/js/includes.js" defer></script>
     <script src="assets/js/main.js" defer></script>
 </body>

@@ -1,75 +1,24 @@
 /* Palette de couleurs : voir les variables CSS dans assets/css/main.css (:root) */
 
 .appel-action {
-    background:linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    background:linear-gradient(135deg, var(--color-primary-dark), var(--color-primary));
     color: var(--color-blanc);
     text-align: center;
     padding: 80px 20px;
-    border-radius: 16px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-    margin: 60px auto;
-    max-width: 100%;
-    position: relative;
-    overflow: hidden;
 }
 
-.appel-action::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -50%;
-    width: 200%;
-    height: 100%;
-    background: radial-gradient(circle at top left, rgba(255,255,255,0.1), transparent 60%);
-    animation: lightpulse 8s linear infinite;
-    z-index: 0;
-}
-
-@keyframes lightpulse {
-    0% {transform: translateX(-20%); opacity: 0.6;}
-    50% {transform: translateX(20%); opacity: 0.3;}
-    100% {transform: translateX(-20%); opacity: 0.6;}
-}
-
-.appel-action strong {
+.appel-action h2 {
     display: block;
     font-size: 2rem;
     margin-bottom: 15px;
     font-weight: 700;
     letter-spacing: 1px;
-    position: relative;
-    z-index: 1;
 }
 
 .appel-action p {
     font-size: 1.2rem;
     margin-bottom: 30px;
     opacity: 0.9;
-    position: relative;
-    z-index: 1;
-}
-
-.btn-devis-hero {
-    background: linear-gradient(90deg, var(--color-primary) , var(--color-secondary)) ;
-    border: 1px solid var(--color-primary);
-    color: var(--color-blanc);
-    text-decoration: none;
-    font-weight: 600;
-    padding: 14px 40px;
-    border-radius: 10px;
-    font-size: 1.1rem;
-    transition: all 0.3s ease;
-    position: relative;
-    z-index: 1;
-    box-shadow: 0 4px 15px rgba(46, 74, 102, 0.3);
-}
-
-.btn-devis-hero:hover{
-    background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
-    transform: translateY(-3px) scale(1.03);
-    box-shadow: 0 8px 20px rgba(217, 164, 65, 0.4);
-    border: 1px solid var(--color-accent);
-    color: var(--color-tertiary);
 }
 
 @media (max-width: 768px) {
@@ -77,16 +26,11 @@
         padding: 60px 15px;
     }
 
-    .appel-action strong {
+    .appel-action h2 {
         font-size: 1.6rem;
     }
 
     .appel-action p {
         font-size: 1rem;
-    }
-
-    .btn-devis-hero {
-        font-size: 1rem;
-        padding: 12px 30px;
     }
 }

@@ -54,7 +54,7 @@
 }
 
 .presentation-image {
-    flex-direction: 1 1 400px;
+    flex: 1 1 400px;
     text-align: center;
 }
 
@@ -72,32 +72,17 @@
     box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
 }
 
-/* Bouton CTA */
-.btn-presentation {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-    color: var(--color-blanc);
-    padding: 2px 25px;
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 1rem;
-    box-shadow: 0 6px 20px rgba(0, 120, 215, 0.3);
-    transition: all 0.3s ease;
-}
-
-.btn-presentation:hover {
-    background: linear-gradient(135deg, var(--color-secondary) , var(--color-accent));
-    transform: translateY(-3px);
-    color: var(--color-tertiary);
-    box-shadow: 0 10px 30px rgba(217, 164, 65, 0.4);
-}
-
 /* Responsive */
 @media (max-width: 900px) {
     .presentation-container {
         flex-direction: column-reverse;
         text-align: center;
+    }
+
+    .presentation-text,
+    .presentation-image {
+        flex: none;
+        max-width: 100%;
     }
 
     .presentation-image img {
@@ -107,6 +92,16 @@
     .presentation-text h2::after {
         margin: 10px auto 0;
     }
+
+    .presentation-text ul {
+        display: inline-block;
+        text-align: left;
+    }
+}
+
+/* Chiffres clés sur la page d'accueil */
+main > .about-chiffres {
+    padding: 80px 5%;
 }
 
 .about-chiffres h2{

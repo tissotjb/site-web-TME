@@ -26,6 +26,7 @@
     gap: 60px;
     margin: 20px 0 20px 0;
     width: max-content;
+    padding-right: 60px; /* même valeur que gap : boucle sans à-coup */
     animation: defilement 20s linear infinite;
 }
 
@@ -63,6 +64,7 @@
 @media (max-width: 768px) {
     .logo-track {
         gap: 30px;
+        padding-right: 30px;
     }
 
     .logo-track img {

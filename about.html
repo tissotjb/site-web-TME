@@ -1,7 +1,7 @@
 <!-- 
 ==============================================
 = about.html
-= Crée par Jean-Baptiste TISSOT
+= Créée par Jean-Baptiste TISSOT
 = PRESENTATION DE L'ENTREPRISE
 ==============================================
 -->
@@ -11,59 +11,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Découvrez TME - Tissot Métrés & Economie : genèse du projet, valeurs et coordonnées d'un cabinet indépendant de métrés basé à Fonsorbes, près de Toulouse.">
-    <title>Présentation de l'entreprise - TME - Tissot Métrés & Economie</title>
+    <title>Cabinet de métrés à Fonsorbes, près de Toulouse | TME</title>
+    <meta name="description" content="Découvrez TME - Tissot Métrés &amp; Economie : genèse du projet, valeurs et coordonnées d'un cabinet indépendant de métrés basé à Fonsorbes, près de Toulouse.">
 
     <!--Balise canonique pour spécifier l'URL de référence de cette page-->
     <link rel="canonical" href="https://tissot-tme.fr/about.html">
 
+    <!-- Icônes et couleur du navigateur -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="assets/medias/logo/icone-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/medias/logo/icone-192.png">
+    <link rel="manifest" href="manifest/manifest.json">
+    <meta name="theme-color" content="#2E4A66">
+
+    <!-- Première page de la visite : affiche l'écran de chargement -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (!sessionStorage.getItem("tmeVisite")) {
+                sessionStorage.setItem("tmeVisite", "1");
+                document.documentElement.classList.add("chargement");
+            }
+        } catch (e) {}
+    </script>
+
     <!--Lien vers les feuilles de style -->
+    <link rel="preload" href="assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
 
     <!-- Balises Open Graph / Twitter Card pour le partage sur réseaux sociaux -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Présentation de l'entreprise - TME - Tissot Métrés & Economie">
-    <meta property="og:description" content="Genèse du projet, valeurs et coordonnées d'un cabinet indépendant de métrés basé à Fonsorbes, près de Toulouse.">
-    <meta property="og:image" content="https://tissot-tme.fr/assets/medias/logo/Logo%20Negatif.png">
+    <meta property="og:site_name" content="TME - Tissot Métrés &amp; Economie">
+    <meta property="og:title" content="Cabinet de métrés à Fonsorbes, près de Toulouse | TME">
+    <meta property="og:description" content="Découvrez TME - Tissot Métrés &amp; Economie : genèse du projet, valeurs et coordonnées d'un cabinet indépendant de métrés basé à Fonsorbes, près de Toulouse.">
+    <meta property="og:image" content="https://tissot-tme.fr/assets/medias/logo/partage-tme.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://tissot-tme.fr/about.html">
     <meta property="og:locale" content="fr_FR">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Présentation de l'entreprise - TME - Tissot Métrés & Economie">
-    <meta name="twitter:description" content="Genèse du projet, valeurs et coordonnées d'un cabinet indépendant de métrés basé à Fonsorbes, près de Toulouse.">
-    <meta name="twitter:image" content="https://tissot-tme.fr/assets/medias/logo/Logo%20Negatif.png">
 
-    <!-- Données structurées pour référencement Google-->
+    <!-- Données structurées pour référencement Google -->
     <script type="application/ld+json">
     {
-    "@context": "https://schema.org",
-    "@type": "AboutPage",
-    "name": "Présentation de l'entreprise TME",
-    "url": "https://tissot-tme.fr/about.html",
-    "mainEntity": {
-        "@type": "LocalBusiness",
-        "name": "TME - Tissot Métrés & Économie",
-        "founder": {
-        "@type": "Person",
-        "name": "Jean-Baptiste Tissot",
-        "jobTitle": "Fondateur et Économiste de la construction"
-        },
-        "foundingDate": "2025",
-        "description": "Cabinet indépendant spécialisé en métrés, estimations et vérifications de devis pour le secteur du bâtiment.",
-        "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "37 rue du Mistral",
-        "postalCode": "31470",
-        "addressLocality": "Fonsorbes",
-        "addressCountry": "FR"
-        },
-        "areaServed": ["Haute-Garonne", "Gers", "Tarn-et-Garonne", "Tarn"],
-        "email": "tissot.tme@gmail.com",
-        "telephone": "+33 6 59 41 38 79"
-    }
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        "name": "Présentation de l'entreprise TME",
+        "url": "https://tissot-tme.fr/about.html",
+        "mainEntity": {
+            "@type": "ProfessionalService",
+            "@id": "https://tissot-tme.fr/#entreprise",
+            "name": "TME - Tissot Métrés & Economie",
+            "alternateName": "TME",
+            "url": "https://tissot-tme.fr/",
+            "logo": "https://tissot-tme.fr/assets/medias/logo/Logo.webp",
+            "image": "https://tissot-tme.fr/assets/medias/logo/partage-tme.jpg",
+            "description": "Métreur et économiste de la construction indépendant près de Toulouse : métrés gros œuvre et tous corps d'état, chiffrage, estimation et économie de la construction pour les professionnels du bâtiment.",
+            "email": "tissot.tme@gmail.com",
+            "telephone": "+33659413879",
+            "foundingDate": "2025-09-01",
+            "founder": {
+                "@id": "https://tissot-tme.fr/presentation.html#fondateur"
+            },
+            "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "37 rue du Mistral",
+                "postalCode": "31470",
+                "addressLocality": "Fonsorbes",
+                "addressRegion": "Occitanie",
+                "addressCountry": "FR"
+            },
+            "areaServed": [
+                {
+                    "@type": "AdministrativeArea",
+                    "name": "Haute-Garonne"
+                },
+                {
+                    "@type": "AdministrativeArea",
+                    "name": "Gers"
+                },
+                {
+                    "@type": "AdministrativeArea",
+                    "name": "Tarn-et-Garonne"
+                },
+                {
+                    "@type": "AdministrativeArea",
+                    "name": "Tarn"
+                }
+            ],
+            "hasMap": "https://www.google.com/search?q=TME+-+Tissot+M%C3%A9tr%C3%A9s+%26+Economie&stick=H4sIAAAAAAAA_-NgU1I1qLAwTjRLNLVINUsyM7I0SUmzAgolpVokmVtamJlZJBkaJxktYlUI8XVV0FUIySwuzi9R8D28sqTo8MpiBTUF1-T8vPzczFQAJOL5qkwAAAA&hl=fr",
+            "sameAs": [
+                "https://www.linkedin.com/company/tme-tissot-m%C3%A9tr%C3%A9s-economie/"
+            ],
+            "hasOfferCatalog": {
+                "@type": "OfferCatalog",
+                "name": "Prestations",
+                "itemListElement": [
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Métrés gros œuvre et tous corps d'état"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Estimation et chiffrage de projet"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Économie de la construction (sans DET)"
+                        }
+                    },
+                    {
+                        "@type": "Offer",
+                        "itemOffered": {
+                            "@type": "Service",
+                            "name": "Modélisation Revit des structures"
+                        }
+                    }
+                ]
+            }
+        }
     }
     </script>
-
-
 </head>
 <body>
     <div data-include="partials/header.html"></div>
@@ -108,19 +184,19 @@
             <h2>TME en chiffres</h2>
             <div class="chiffres-container">
                 <div class="chiffre-item">
-                    <h3>01/09/25</h3>
+                    <p class="chiffre">01/09/25</p>
                     <p>Création de l'entreprise</p>
                 </div>
                 <div class="chiffre-item">
-                    <h3>24</h3>
+                    <p class="chiffre">24</p>
                     <p>Projets étudiés</p>
                 </div>
                 <div class="chiffre-item">
-                    <h3>99 725</h3>
+                    <p class="chiffre">99&nbsp;725</p>
                     <p>m² quantifiés</p>
                 </div>
                 <div class="chiffre-item">
-                    <h3>8</h3>
+                    <p class="chiffre">8</p>
                     <p>Clients réguliers</p>
                 </div>
             </div>
@@ -128,19 +204,19 @@
 
         <!-- Section 4 : Contact & Localisation -->
         <section class="about-contact scroll-reveal">
-            <h2>Où trouver TME?</h2>
+            <h2>Où trouver TME ?</h2>
             <div class="contact-container">
                 <div class="info">
                     <p><strong>Adresse :</strong> 37 rue du Mistral, 31470 FONSORBES</p>
-                    <p><strong>Téléphone :</strong> 06 59 41 38 79</p>
-                    <p><strong>Email :</strong> tissot.tme@gmail.com</p>
+                    <p><strong>Téléphone :</strong> <a href="tel:+33659413879">06 59 41 38 79</a></p>
+                    <p><strong>Email :</strong> <a href="mailto:tissot.tme@gmail.com">tissot.tme@gmail.com</a></p>
                 </div>
-                <div class="map">
-                    <iframe
-                        src="https://www.google.com/maps?q=37+rue+du+Mistral,+31470+Fonsorbes&output=embed"
-                        allowfullscreen=""
-                        loading="lazy">
-                    </iframe> 
+                <div class="map google-contenu" data-src="https://www.google.com/maps?q=37+rue+du+Mistral,+31470+Fonsorbes&amp;output=embed" data-titre="Carte Google Maps : 37 rue du Mistral, Fonsorbes">
+                    <div class="google-attente">
+                        <p>La carte est fournie par Google Maps, qui peut déposer des cookies.</p>
+                        <button type="button" class="btn-services" data-afficher-google>Afficher la carte</button>
+                        <a href="https://www.google.com/maps?q=37+rue+du+Mistral,+31470+Fonsorbes" target="_blank" rel="noopener noreferrer">Ouvrir dans Google Maps</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -151,11 +227,11 @@
             <div class="liens-container">
                 <a href="services.html" class="about-card">
                     <h3>Les Services</h3>
-                    <p>Découvrez les prestations de métrés, estimations et vérifications de devis.</p>
+                    <p>Découvrez les prestations de métrés, de chiffrage et d'économie de la construction.</p>
                 </a>
                 <a href="portfolio.html" class="about-card">
                     <h3>Références</h3>
-                    <p>Explorer les projets récents et les collaborations réalisées avec les clients de TME.</p>
+                    <p>Explorez les projets récents et les collaborations réalisées avec les clients de TME.</p>
                 </a>
                 <a href="presentation.html" class="about-card">
                     <h3>Fondateur</h3>
@@ -168,7 +244,7 @@
         <section class="about-action scroll-reveal">
             <h2>Travaillons ensemble</h2>
             <p>
-                Vous avez un projet à métrer, des devis à comparer / vérifier ou besoin d'une estimation?
+                Vous avez un projet à métrer, des devis à comparer / vérifier ou besoin d'une estimation ?
                 Contactez-moi dès aujourd'hui pour un accompagnement sur mesure.
             </p>
             <a href="contact.html" class="btn-action">Me contacter</a>
@@ -178,6 +254,7 @@
 
     <div data-include="partials/footer.html"></div>
 
+    <script src="assets/js/cookies.js" defer></script>
     <script src="assets/js/includes.js" defer></script>
     <script src="assets/js/main.js" defer></script>
 </body>

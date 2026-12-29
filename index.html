@@ -1,7 +1,7 @@
 <!-- 
 ==============================================
 = index.html
-= Crée par Jean-Baptiste TISSOT
+= Créée par Jean-Baptiste TISSOT
 = PAGE D'ACCUEIL DU SITE
 ==============================================
 -->
@@ -11,33 +11,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="google-site-verification" content="3snatfuXLsFtclYtWI2vQVAudMIhI6UjrbIEPsFwVy8" />
-    <meta name="description" content="TME - Tissot Métrés & Economie : métreur et économiste de la construction indépendant à Fonsorbes, intervenant sur tout le Bassin Toulousain (Haute-Garonne, Gers, Tarn-et-Garonne, Tarn).">
-    <title>TME - Tissot Métrés & Economie - Métrés et Vérifications</title>
-
-    <!--Chargement de l'icone-->
-    <link rel="icon" href="favicon.ico" sizes="256x256">
-
-    <!--Lien vers les feuilles de style -->
-    <link rel="stylesheet" href="assets/css/main.css">
-
-    <!-- Déclaration du sitemap -->
-    <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+    <meta name="google-site-verification" content="3snatfuXLsFtclYtWI2vQVAudMIhI6UjrbIEPsFwVy8">
+    <title>Métreur et économiste de la construction à Toulouse | TME</title>
+    <meta name="description" content="Métreur et économiste de la construction indépendant près de Toulouse : métrés gros œuvre et TCE, chiffrage et estimation pour les professionnels du bâtiment.">
 
     <!--Balise canonique pour spécifier l'URL de référence de cette page-->
-    <link rel="canonical" href="https://tissot-tme.fr/index.html">
+    <link rel="canonical" href="https://tissot-tme.fr/">
+
+    <!-- Icônes et couleur du navigateur -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="assets/medias/logo/icone-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/medias/logo/icone-192.png">
+    <link rel="manifest" href="manifest/manifest.json">
+    <meta name="theme-color" content="#2E4A66">
+
+    <!-- Première page de la visite : affiche l'écran de chargement -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (!sessionStorage.getItem("tmeVisite")) {
+                sessionStorage.setItem("tmeVisite", "1");
+                document.documentElement.classList.add("chargement");
+            }
+        } catch (e) {}
+    </script>
+
+    <!--Lien vers les feuilles de style -->
+    <link rel="preload" href="assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="assets/css/main.css">
 
     <!-- Balises Open Graph / Twitter Card pour le partage sur réseaux sociaux -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="TME - Tissot Métrés & Economie - Métrés et Vérifications">
-    <meta property="og:description" content="Métreur et économiste de la construction indépendant à Fonsorbes, intervenant sur tout le Bassin Toulousain.">
-    <meta property="og:image" content="https://tissot-tme.fr/assets/medias/logo/Logo%20Negatif.png">
-    <meta property="og:url" content="https://tissot-tme.fr/index.html">
+    <meta property="og:site_name" content="TME - Tissot Métrés &amp; Economie">
+    <meta property="og:title" content="Métreur et économiste de la construction à Toulouse | TME">
+    <meta property="og:description" content="Métreur et économiste de la construction indépendant près de Toulouse : métrés gros œuvre et TCE, chiffrage et estimation pour les professionnels du bâtiment.">
+    <meta property="og:image" content="https://tissot-tme.fr/assets/medias/logo/partage-tme.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:url" content="https://tissot-tme.fr/">
     <meta property="og:locale" content="fr_FR">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="TME - Tissot Métrés & Economie - Métrés et Vérifications">
-    <meta name="twitter:description" content="Métreur et économiste de la construction indépendant à Fonsorbes, intervenant sur tout le Bassin Toulousain.">
-    <meta name="twitter:image" content="https://tissot-tme.fr/assets/medias/logo/Logo%20Negatif.png">
 
     <!-- Données structurées pour référencement Google -->
     <script type="application/ld+json">
@@ -45,46 +58,98 @@
         "@context": "https://schema.org",
         "@graph": [
             {
-                "@type": "LocalBusiness",
-                "name": "TME - Tissot Métrés & Économie",
-                "url": "https://tissot-tme.fr",
-                "logo": "https://tissot-tme.fr/assets/medias/logo/Logo%20Negatif.png",
-                "image": "https://tissot-tme.fr/assets/medias/logo/Logo%20Negatif.png",
-                "description": "TME - Tissot Métrés & Économie propose des prestations de métrés, estimations, et vérifications de devis pour les professionnels du bâtiment dans le Bassin Toulousain.",
+                "@type": "ProfessionalService",
+                "@id": "https://tissot-tme.fr/#entreprise",
+                "name": "TME - Tissot Métrés & Economie",
+                "alternateName": "TME",
+                "url": "https://tissot-tme.fr/",
+                "logo": "https://tissot-tme.fr/assets/medias/logo/Logo.webp",
+                "image": "https://tissot-tme.fr/assets/medias/logo/partage-tme.jpg",
+                "description": "Métreur et économiste de la construction indépendant près de Toulouse : métrés gros œuvre et tous corps d'état, chiffrage, estimation et économie de la construction pour les professionnels du bâtiment.",
                 "email": "tissot.tme@gmail.com",
-                "telephone": "+33 6 59 41 38 79",
+                "telephone": "+33659413879",
+                "foundingDate": "2025-09-01",
+                "founder": {
+                    "@id": "https://tissot-tme.fr/presentation.html#fondateur"
+                },
                 "address": {
                     "@type": "PostalAddress",
                     "streetAddress": "37 rue du Mistral",
                     "postalCode": "31470",
                     "addressLocality": "Fonsorbes",
+                    "addressRegion": "Occitanie",
                     "addressCountry": "FR"
                 },
                 "areaServed": [
-                    { "@type": "AdministrativeArea", "name": "Haute-Garonne" },
-                    { "@type": "AdministrativeArea", "name": "Gers" },
-                    { "@type": "AdministrativeArea", "name": "Tarn-et-Garonne" },
-                    { "@type": "AdministrativeArea", "name": "Tarn" }
+                    {
+                        "@type": "AdministrativeArea",
+                        "name": "Haute-Garonne"
+                    },
+                    {
+                        "@type": "AdministrativeArea",
+                        "name": "Gers"
+                    },
+                    {
+                        "@type": "AdministrativeArea",
+                        "name": "Tarn-et-Garonne"
+                    },
+                    {
+                        "@type": "AdministrativeArea",
+                        "name": "Tarn"
+                    }
                 ],
+                "hasMap": "https://www.google.com/search?q=TME+-+Tissot+M%C3%A9tr%C3%A9s+%26+Economie&stick=H4sIAAAAAAAA_-NgU1I1qLAwTjRLNLVINUsyM7I0SUmzAgolpVokmVtamJlZJBkaJxktYlUI8XVV0FUIySwuzi9R8D28sqTo8MpiBTUF1-T8vPzczFQAJOL5qkwAAAA&hl=fr",
                 "sameAs": [
                     "https://www.linkedin.com/company/tme-tissot-m%C3%A9tr%C3%A9s-economie/"
-                ]
+                ],
+                "hasOfferCatalog": {
+                    "@type": "OfferCatalog",
+                    "name": "Prestations",
+                    "itemListElement": [
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Métrés gros œuvre et tous corps d'état"
+                            }
+                        },
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Estimation et chiffrage de projet"
+                            }
+                        },
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Économie de la construction (sans DET)"
+                            }
+                        },
+                        {
+                            "@type": "Offer",
+                            "itemOffered": {
+                                "@type": "Service",
+                                "name": "Modélisation Revit des structures"
+                            }
+                        }
+                    ]
+                }
             },
             {
                 "@type": "WebSite",
-                "url": "https://tissot-tme.fr",
-                "name": "TME - Tissot Métrés & Économie",
-                "potentialAction": {
-                    "@type": "SearchAction",
-                    "target": "https://tissot-tme.fr/?q={search_term_string}",
-                    "query-input": "required name=search_term_string"
+                "@id": "https://tissot-tme.fr/#site",
+                "url": "https://tissot-tme.fr/",
+                "name": "TME - Tissot Métrés & Economie",
+                "inLanguage": "fr",
+                "publisher": {
+                    "@id": "https://tissot-tme.fr/#entreprise"
                 }
             }
         ]
     }
     </script>
-
-
 </head>
 
 <body>
@@ -96,8 +161,10 @@
     <main>
         <section class="hero-banner">
             <div class="hero-content">
-                <h1 class="titre-page">TME - Tissot Métrés & Economie</h1>
-                <p><em>Métrés TCE, chiffrages et Economie de la Construction pour une maîtrise totale des coûts</em><p></p>
+                <h1 class="titre-page">TME - Tissot Métrés &amp; Economie
+                    <span class="titre-metier">Métreur et économiste de la construction à Toulouse</span>
+                </h1>
+                <p><em>Métrés TCE, chiffrages et économie de la construction pour une maîtrise totale des coûts</em></p>
                 <a href="contact.html" class="btn-hero">Me contacter</a>
             </div>
         </section>
@@ -106,29 +173,25 @@
             <div class="presentation-container">
                 <div class="presentation-text">
                     <h2>Présentation de TME</h2>
-                    <p><strong>TME - Tissot Métrés & Economie</strong> est une entreprise individuelle spécialisée dans les <strong>métrés gros oeuvre, TCE, l'estimation de projet et l'Economie de la Construction</strong></p>
+                    <p><strong>TME - Tissot Métrés & Economie</strong> est une entreprise individuelle spécialisée dans les <strong>métrés gros œuvre et TCE, l'estimation de projet et l'économie de la construction</strong>.</p>
                     
-                    <p>Basée à Fonsorbes, à proximité de Toulouse, j'interviens sur tout le Bassin Toulousain (Haute-Garonne, Gers, Tarn-et-Garonne, Tarn) pour accompagner les professionnels du bâtiment dans la maîtrise des coûts et la fiabilité des estimations.</p>
+                    <p>Basé à Fonsorbes, à proximité de Toulouse, j'interviens sur tout le Bassin Toulousain (Haute-Garonne, Gers, Tarn-et-Garonne, Tarn) pour accompagner les professionnels du bâtiment dans la maîtrise des coûts et la fiabilité des estimations.</p>
 
-                    <p>Mes prestations couvrent:
+                    <p>Mes prestations couvrent :</p>
                         <ul>
-                            <li>Métrés Gros Oeuvre et/ou Tous Corps d'Etat</li>
-                            <li>Estimations ou chiffrage par lot ou global</li>
+                            <li>Métrés gros œuvre et/ou tous corps d'état</li>
+                            <li>Estimation ou chiffrage, par lot ou global</li>
                             <li>Modélisation structurelle des bâtiments</li>
-                            <li>Missions complète d'Economie de la Construction (sans DET)</li>
+                            <li>Missions complètes d'économie de la construction (sans DET)</li>
                         </ul>
-                    </p>
 
-                    <p>Mes clients : Architectes, Maîtres d'Oeuvre, Maîtres d'Ouvrages, Assistants à Maîtrise d'Ouvrages et Entreprises de la Construction</p>
+                    <p>Mes clients : architectes, maîtres d'œuvre, maîtres d'ouvrage, assistants à maîtrise d'ouvrage et entreprises de la construction.</p>
                     
-                    <p>Pour plus d'information, vous pouvez visiter la page de
-                    <a href="about.html" class="btn-presentation">Présentation</a>
-                    de l'entreprise.
-                </p>
+                    <p><a href="about.html" class="btn-presentation">Découvrir l'entreprise</a></p>
                 </div>
 
                 <div class="presentation-image">
-                    <img src="assets/medias/logo/Logo.png" alt="Illustration TME">
+                    <img src="assets/medias/logo/Logo.webp" alt="Logo TME - Tissot Métrés &amp; Economie" width="960" height="602">
                 </div>
             </div>
         </section>
@@ -137,19 +200,19 @@
             <h2>TME en chiffres</h2>
             <div class="chiffres-container">
                 <div class="chiffre-item">
-                    <h3>01/09/25</h3>
+                    <p class="chiffre">01/09/25</p>
                     <p>Création de l'entreprise</p>
                 </div>
                 <div class="chiffre-item">
-                    <h3>24</h3>
+                    <p class="chiffre">24</p>
                     <p>Projets étudiés</p>
                 </div>
                 <div class="chiffre-item">
-                    <h3>99 725</h3>
+                    <p class="chiffre">99&nbsp;725</p>
                     <p>m² quantifiés</p>
                 </div>
                 <div class="chiffre-item">
-                    <h3>8</h3>
+                    <p class="chiffre">8</p>
                     <p>Clients réguliers</p>
                 </div>
             </div>
@@ -157,19 +220,19 @@
 
         <section class="services">
             <h2 class="section-title">Mes services</h2>
-            <p class="savoir-plus">Survolez ou cliquez sur une image pour en savoir plus</p>
+            <p class="savoir-plus">Des quantités et des coûts fiables, de la conception à la réponse aux appels d'offres</p>
             <div class="services-grid">
 
                 <div class="service-item">
-                    <img src="assets/medias/images/batiment.webp" alt="Métrés GO et TCE" loading="lazy">
+                    <img src="assets/medias/images/batiment.webp" alt="Plan de bâtiment et règle à échelle" width="1600" height="1066" loading="lazy">
                     <div class="service-overlay">
-                        <h3>Métrés GO & TCE</h3>
-                        <p>Réalisation de métrés précis et détaillés pour le Gros Oeuvre et Tous Corps d'Etats</p>
+                        <h3>Métrés GO &amp; TCE</h3>
+                        <p>Réalisation de métrés précis et détaillés pour le gros œuvre et tous corps d'état</p>
                     </div>
                 </div>
 
                 <div class="service-item">
-                    <img src="assets/medias/images/estimation.webp" alt="Estimation de projet" loading="lazy">
+                    <img src="assets/medias/images/estimation.webp" alt="Calcul du coût d'un projet sur plans" width="1600" height="2216" loading="lazy">
                     <div class="service-overlay">
                         <h3>Estimation et chiffrage de projet</h3>
                         <p>Chiffrage de projet, par lot ou TCE</p>
@@ -177,7 +240,7 @@
                 </div>
 
                 <div class="service-item">
-                    <img src="assets/medias/images/maquette.jpg" alt="Modélisation structure" loading="lazy">
+                    <img src="assets/medias/images/maquette.jpg" alt="Maquette numérique d'un bâtiment" width="612" height="408" loading="lazy">
                     <div class="service-overlay">
                         <h3>Modélisation de structure bâtiment</h3>
                         <p>Réalisation de maquette numérique LOD 100 à 300</p>
@@ -185,9 +248,9 @@
                 </div>
 
                 <div class="service-item">
-                    <img src="assets/medias/images/verif.webp" alt="Vérification / Comparaison de devis" loading="lazy">
+                    <img src="assets/medias/images/verif.webp" alt="Analyse de documents économiques" width="1600" height="1067" loading="lazy">
                     <div class="service-overlay">
-                        <h3>Economie de la Construction sans DET</h3>
+                        <h3>Économie de la construction sans DET</h3>
                         <p>Maîtrise des coûts et accompagnement économique du projet, hors suivi de chantier</p>
                     </div>
                 </div>
@@ -201,40 +264,40 @@
         </section>
 
         <section class="portfolio">
-            <h3>Mes derniers projets</h3>
+            <h2>Mes derniers projets</h2>
             
             <!-- Utilise la même classe que le reste du portfolio et liste les 3 dernières références -->
             <div class="portfolio-grid">
 
                 <div class="project">
                     <div class="project-image">
-                        <img src="assets/medias/portfolio/JardinsDeGratentour.png" alt="Jardins de Gratentour" loading="lazy">
+                        <img src="assets/medias/portfolio/JardinsDeGratentour.webp" alt="Plan masse de la résidence sénior de Gratentour" width="862" height="598" loading="lazy">
                     </div>
                     <div class="overlay">
-                        <h4>Construction d'une résidence sénior</h4>
-                        <p>Réalisation des Métrés Gros-Oeuvre</p>
+                        <h3>Construction d'une résidence sénior</h3>
+                        <p>Réalisation des métrés gros œuvre</p>
                         <p><strong>Surface Brute :</strong> 875 m²</p>
                     </div>
                 </div>
 
                 <div class="project">
                     <div class="project-image">
-                        <img src="assets/medias/portfolio/BassinT&G.png" alt="Bassin T&G" loading="lazy">
+                        <img src="assets/medias/portfolio/BassinTG.webp" alt="Perspective du bassin de Saint-Nicolas-de-la-Grave" width="1095" height="422" loading="lazy">
                     </div>
                     <div class="overlay">
-                        <h4>Création d'un bassin à Saint Nicolas de la Grave</h4>
-                        <p>Réalisation des Métrés Gros-Oeuvre, VRD et curage</p>
+                        <h3>Création d'un bassin à Saint-Nicolas-de-la-Grave</h3>
+                        <p>Réalisation des métrés gros œuvre, VRD et curage</p>
                         <p><strong>Surface Brute :</strong> 680 m²</p>
                     </div>
                 </div>
 
                 <div class="project">
                     <div class="project-image">
-                        <img src="assets/medias/portfolio/Boehringer.png" alt="Extension Boehringer" loading="lazy">
+                        <img src="assets/medias/portfolio/Boehringer.webp" alt="Perspective de l'extension Boehringer Ingelheim à Toulouse" width="1069" height="587" loading="lazy">
                     </div>
                     <div class="overlay">
-                        <h4>Construction d'une extension de laboratoire sur Toulouse'</h4>
-                        <p>Réalisation des Métrés TCE (11 lots) hors CET</p>
+                        <h3>Construction d'une extension de laboratoire à Toulouse</h3>
+                        <p>Réalisation des métrés TCE (11 lots) hors CET</p>
                         <p><strong>Surface Brute :</strong> 2 058 m²</p>
                     </div>
                 </div>
@@ -252,7 +315,7 @@
         <div data-include="partials/confiance.html"></div>
 
         <section class="appel-action">
-            <strong>Besoin d'un devis ou de précision?</strong>
+            <h2>Besoin d'un devis ou de précisions ?</h2>
             <p>Contactez-moi dès aujourd'hui pour une réponse rapide et un accompagnement sur mesure.</p>
             <a href="contact.html" class="btn-devis-hero">Demander un devis</a>
         </section>
@@ -260,8 +323,8 @@
 
     <div data-include="partials/footer.html"></div>
 
+    <script src="assets/js/cookies.js" defer></script>
     <script src="assets/js/includes.js" defer></script>
-    <!-- <script src="assets/js/cookies.js"></script> -->
     <script src="assets/js/main.js" defer></script>
 </body>
 </html>

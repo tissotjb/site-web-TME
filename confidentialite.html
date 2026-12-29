@@ -1,7 +1,7 @@
 <!-- 
 ==============================================
 = confidentialite.html
-= Crée par Jean-Baptiste TISSOT
+= Créée par Jean-Baptiste TISSOT
 = POLITIQUE DE CONFIDENTIALITE
 ==============================================
 -->
@@ -11,13 +11,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Politique de confidentialité et RGPD de TME - Tissot Métrés & Economie : protection des données personnelles et du savoir-faire.">
-    <title>Politique de confidentialité - TME - Tissot Métrés & Economie</title>
+    <title>Politique de confidentialité - TME - Tissot Métrés &amp; Economie</title>
+    <meta name="description" content="Politique de confidentialité et RGPD de TME - Tissot Métrés &amp; Economie : protection des données personnelles et du savoir-faire.">
 
     <!--Balise canonique pour spécifier l'URL de référence de cette page-->
     <link rel="canonical" href="https://tissot-tme.fr/confidentialite.html">
 
+    <!-- Icônes et couleur du navigateur -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="assets/medias/logo/icone-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/medias/logo/icone-192.png">
+    <link rel="manifest" href="manifest/manifest.json">
+    <meta name="theme-color" content="#2E4A66">
+
+    <!-- Première page de la visite : affiche l'écran de chargement -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (!sessionStorage.getItem("tmeVisite")) {
+                sessionStorage.setItem("tmeVisite", "1");
+                document.documentElement.classList.add("chargement");
+            }
+        } catch (e) {}
+    </script>
+
     <!--Lien vers les feuilles de style -->
+    <link rel="preload" href="assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
 
     <!-- Données structurée pour référencement Google -->
@@ -30,7 +49,6 @@
     "description": "Politique de confidentialité et RGPD de TME - Tissot Métrés & Économie."
     }
     </script>
-
 </head>
 <body>
     <div data-include="partials/header.html"></div>
@@ -39,10 +57,10 @@
     <main class="privacy-page">
 
         <!-- Header de la page -->
-        <header class="privacy-header scroll-reveal">
+        <div class="privacy-header scroll-reveal">
             <h1>Politique de confidentialité & RGPD</h1>
-            <p>Dernière mise à jour : 30/10/2025</p>
-        </header>
+            <p>Dernière mise à jour : 29/12/2026</p>
+        </div>
 
         <!-- Section 1 : Clause de confidentialité -->
         <section class="privacy-content scroll-reveal">
@@ -86,12 +104,22 @@
             <ul>
                 <li>Vos données sont collectées exclusivement à des fins de gestion des prestations</li>
                 <li>Elles ne seront jamais cédées ni vendues à des tiers</li>
-                <li>Conservées de manière sécurisée pour la durée strictement nécessaire</li>
-                <li>Droit d'accès, rectification, suppression, opposition et portabilité via <strong>tissot.tme@gmail.com</strong></li>
+                <li>Elles sont conservées de manière sécurisée : 3 ans après le dernier contact pour les prospects, durée de la prestation puis durées légales et comptables pour les clients</li>
+                <li>Droit d'accès, rectification, suppression, opposition et portabilité via <a href="mailto:tissot.tme@gmail.com">tissot.tme@gmail.com</a></li>
                 <li>Vous pouvez introduire une réclamation auprès de la CNIL si vos droits ne sont pas respectés</li>
             </ul>
 
             <p>En validant une demande de devis, en signant un contrat ou en poursuivant nos échanges, vous consentez expressément à l'utilisation de vos données personnelles dans le cadre de nos missions professionnelles.</p>
+
+            <h3 id="cookies">Cookies et services Google</h3>
+            <ul>
+                <li>Le formulaire de contact utilise Google Forms : les informations saisies sont hébergées par Google</li>
+                <li>La carte de la page Présentation utilise Google Maps</li>
+                <li>Ces services peuvent déposer des cookies et transférer des données hors de l'Union européenne. Ils ne sont affichés qu'avec votre accord</li>
+                <li>Votre choix est conservé 6 mois dans votre navigateur et reste modifiable avec le bouton ci-dessous</li>
+                <li>Vous pouvez aussi me contacter directement par téléphone ou par e-mail, sans passer par Google Forms</li>
+            </ul>
+            <p><button type="button" class="btn-services" data-gerer-cookies>Gérer les cookies</button></p>
         </section>
 
         <!-- Section CTA -->
@@ -106,6 +134,7 @@
 
     <div data-include="partials/footer.html"></div>
 
+    <script src="assets/js/cookies.js" defer></script>
     <script src="assets/js/includes.js" defer></script>
     <script src="assets/js/main.js" defer></script>
 </body>

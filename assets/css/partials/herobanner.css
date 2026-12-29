@@ -14,14 +14,13 @@
     text-align: center;
     padding: 0 20px;
     margin-top: -9.5rem;
-    transition: background-image 1s ease-in-out;
 }
 
 .hero-banner::before {
     content: "";
     position: absolute;
     inset: 0; /* Couvre toute la section */
-    background: linear-gradient(rgba(11,44,72,0.7), rgba(0,0,0,0.3));
+    background: linear-gradient(rgba(11,44,72,0.8), rgba(11,44,72,0.65));
     z-index: 0;
 }
 
@@ -53,6 +52,15 @@
     color: #E9EEF3;
 }
 
+/* Métier et zone, sous le nom de l'entreprise */
+.titre-metier {
+    display: block;
+    margin-top: 0.6rem;
+    font-size: 1.6rem;
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
 /* ===== SOUS-TITRE ===== */
 .hero-content p {
     font-size: 1.3rem;
@@ -61,45 +69,22 @@
     line-height: 1.6;
 }
 
-/* ===== BOUTON HERO ===== */
-.btn-hero {
-    display: inline-block;
-    padding: 14px 32px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--color-blanc);
-    background: linear-gradient(135deg, var(--color-primary) , var(--color-secondary));
-    border: none;
-    border-radius: 10px;
-    text-decoration: none;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    transition: all 0.3s ease;
-}
-
-.btn-hero:hover {
-    background: linear-gradient(135deg, var(--color-secondary) , var(--color-accent));
-    transform: translateY(-3px);
-    color: var(--color-tertiary);
-    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-}
-
 @media (max-width : 768px) {
     .hero-banner{
         height: 70vh; /* Un peu moins haute sur mobile */
         background-attachment: scroll;
     }
 
-    .hero-banner h1 {
-        font-size: 2rem;
+    .hero-banner .titre-page {
+        font-size: 1.8rem;
+    }
+
+    .titre-metier {
+        font-size: 1.2rem;
     }
 
     .hero-content p {
         font-size: 1rem;
         padding: 0 10px;
-    }
-
-    .btn-hero {
-        font-size: 1rem;
-        padding: 12px 28px;
     }
 }

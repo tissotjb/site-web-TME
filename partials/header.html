@@ -1,6 +1,3 @@
-<!DOCTYPE html>
-<html lang="fr">
-
 <header>
     <!-- Barre de progression de lecture -->
     <div id="scroll-progress"></div>
@@ -8,36 +5,29 @@
     <div class="header-container">
         <!-- LOGO -->
         <div class="logo">
-            <a href="index.html" title="Retour à l'accueil">
-                <img src="assets/medias/logo/Logo Negatif.png" alt="Logo TME">
+            <a href="./" title="Retour à l'accueil">
+                <img src="assets/medias/logo/Logo-Negatif.webp" alt="TME - Tissot Métrés & Economie, accueil" width="480" height="296">
             </a>
         </div>
 
         <!-- Navigation principale -->
-        <nav class="navigation">
-            <div class="burger" id="burger">
+        <nav class="navigation" aria-label="Navigation principale">
+            <button type="button" class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
                 <span></span>
                 <span></span>
                 <span></span>
-            </div>
+            </button>
             <ul id="nav-links">
-                <a href="index.html"><li>Accueil</li></a>
-                <a href="about.html"><li>Présentation</li></a>
-                <a href="services.html"><li>Services</li></a>
-                <a href="portfolio.html"><li>Références</li></a>
-                <a href="presentation.html"><li>Fondateur</li></a>
-                <a href="contact.html" class="nav-contact-mobile"><li>Me contacter</li></a>
+                <li><a href="./">Accueil</a></li>
+                <li><a href="about.html">Présentation</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="portfolio.html">Références</a></li>
+                <li><a href="presentation.html">Fondateur</a></li>
+                <li class="nav-contact-mobile"><a href="contact.html">Me contacter</a></li>
             </ul>
         </nav>
 
         <!-- Bouton d'action -->
-        <a href="contact.html" class="btn-devis">
-            <div class="cta-header">
-                Me contacter
-            </div>
-        </a>
+        <a href="contact.html" class="btn-devis">Me contacter</a>
     </div>
-
 </header>
-
-</html>

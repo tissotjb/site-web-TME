@@ -41,10 +41,6 @@ header.scrolled .logo img {
     transition: scale 1s ease;
 }
 
-header.scrolled .btn-devis .cta-header {
-    padding: 4px 20px; /* Bouton légèrement plus petit */
-}
-
 .header-container {
     max-width: 1200px;
     margin: 0 auto;
@@ -57,6 +53,7 @@ header.scrolled .btn-devis .cta-header {
 /* Logo */
 .header-container .logo img {
     height: 50px;
+    width: auto;
     transition: transform 0.3s ease;
 }
 
@@ -86,26 +83,18 @@ header.scrolled .btn-devis .cta-header {
     transition: all 0.3s ease;
 }
 
-.navigation ul a:hover {
+.navigation ul a:hover,
+.navigation ul a[aria-current="page"] {
     color: var(--color-secondary);
 }
 
-/* Bouton devis */
-.btn-devis .cta-header {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-    padding: 10px 25px;
-    border-radius: 10px;
-    color: var(--color-blanc);
-    font-weight: 600;
-    text-align: center;
-    transition: all 0.3s ease;
+/* Burger : visible uniquement sur mobile */
+.burger {
+    display: none;
 }
 
-.btn-devis .cta-header:hover {
-    background: linear-gradient(90deg, var(--color-secondary), var(--color-accent));
-    color: var(--color-tertiary);
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(217, 164, 65, 0.4);
+header .btn-devis {
+    padding: 10px 25px;
 }
 
 /* RESPONSIVE */
@@ -136,7 +125,7 @@ header.scrolled .btn-devis .cta-header {
 
 @media (max-width: 768px) {
     /* Masquer bouton : à partir de ce seuil, le menu burger prend le relai */
-    .btn-devis {
+    header .btn-devis {
         display: none;
     }
 }
@@ -175,15 +164,15 @@ header.scrolled .btn-devis .cta-header {
         box-shadow: 0 25px 45px rgba(0, 0, 0, 0.35);
 
         opacity: 0;
-        pointer-events: none;
+        visibility: hidden; /* menu fermé : liens inaccessibles au clavier */
 
-        transition: opacity 0.35s ease, transform 0.35s ease;
+        transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
         z-index: 999;
     }
 
     .navigation ul.show {
         opacity: 1;
-        pointer-events: auto;
+        visibility: visible;
         transform: translateX(-50%) translateY(0);
     }
 
@@ -213,13 +202,16 @@ header.scrolled .btn-devis .cta-header {
     }
 
     /* Séparation visuelle discrete entre lignes */
-    .navigation ul li:not(:last-child) a {
+    .navigation ul li:not(:last-child) {
         border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     /* Lien "Me contacter", visible uniquement dans le menu burger (le bouton .btn-devis est masqué à ce seuil) */
     .nav-contact-mobile {
         display: block;
+    }
+
+    .navigation .nav-contact-mobile a {
         color: var(--color-accent);
         font-weight: 600;
     }
@@ -228,8 +220,9 @@ header.scrolled .btn-devis .cta-header {
     .burger {
         display: block;
         cursor: pointer;
-        width: 30px;
-        height: 22px;
+        width: 44px;
+        height: 44px;
+        padding: 9px 7px;
         position: relative;
     }
 

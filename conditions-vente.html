@@ -1,7 +1,7 @@
 <!-- 
 ==============================================
 = conditions-vente.html
-= Crée par Jean-Baptiste TISSOT
+= Créée par Jean-Baptiste TISSOT
 = CONDITIONS GENERALES DE VENTE
 ==============================================
 -->
@@ -11,13 +11,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Conditions générales de vente de TME - Tissot Métrés & Economie : tarifs, délais, responsabilité, confidentialité et RGPD.">
-    <title>CGV - Tissot Métrés & Economie</title>
+    <title>CGV - Tissot Métrés &amp; Economie</title>
+    <meta name="description" content="Conditions générales de vente de TME - Tissot Métrés &amp; Economie : tarifs, délais, responsabilité, confidentialité et RGPD.">
 
     <!--Balise canonique pour spécifier l'URL de référence de cette page-->
     <link rel="canonical" href="https://tissot-tme.fr/conditions-vente.html">
 
+    <!-- Icônes et couleur du navigateur -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="assets/medias/logo/icone-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/medias/logo/icone-192.png">
+    <link rel="manifest" href="manifest/manifest.json">
+    <meta name="theme-color" content="#2E4A66">
+
+    <!-- Première page de la visite : affiche l'écran de chargement -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (!sessionStorage.getItem("tmeVisite")) {
+                sessionStorage.setItem("tmeVisite", "1");
+                document.documentElement.classList.add("chargement");
+            }
+        } catch (e) {}
+    </script>
+
     <!--Lien vers les feuilles de style -->
+    <link rel="preload" href="assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
 
     <!-- Données structurée pour référencement Google -->
@@ -30,7 +49,6 @@
     "description": "Conditions générales de vente de TME - Tissot Métrés & Économie."
     }
     </script>
-
 </head>
 <body>
     <div data-include="partials/header.html"></div>
@@ -209,6 +227,7 @@
 
     <div data-include="partials/footer.html"></div>
 
+    <script src="assets/js/cookies.js" defer></script>
     <script src="assets/js/includes.js" defer></script>
     <script src="assets/js/main.js" defer></script>
     <script>
@@ -220,24 +239,21 @@
         }
 
         // --- Surlignage automatique des sections visibles ---
-        const sections = document.querySelectorAll('.cgv-article[id]');
-        const tocLinks = document.querySelectorAll('.toc-content a');
+        // Chaque lien est associé à l'article qui contient sa cible (#RGPD est placé sur un titre)
+        const liens = [...document.querySelectorAll('.toc-content a')].map(lien => ({
+            lien,
+            article: document.querySelector(lien.getAttribute('href')).closest('.cgv-article')
+        }));
 
-        window.addEventListener('scroll', () => {
-            let current = "";
-
-            sections.forEach((section) => {
-                const sectionTop = section.offsetTop - 120;
-                if (scrollY >= sectionTop) current = section.getAttribute('id');
+        function surlignerSommaire() {
+            let courant = null;
+            liens.forEach(l => {
+                if (l.article.getBoundingClientRect().top <= 160) courant = l;
             });
-
-            tocLinks.forEach((link) => {
-                link.classList.remove('active');
-                if (link.getAttribute('href').includes(current)) {
-                    link.classList.add('active');
-                }
-            });
-        });
+            liens.forEach(l => l.lien.classList.toggle('active', l === courant));
+        }
+        window.addEventListener('scroll', surlignerSommaire, { passive: true });
+        surlignerSommaire();
     </script>
 </body>
 </html>

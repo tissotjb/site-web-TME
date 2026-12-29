@@ -13,7 +13,6 @@
 
 /* Header de page */
 .privacy-header {
-    position: static !important; /* ✅ Force la section à rester dans le flux normal */
     background: linear-gradient(135deg, #f5f7fa, #dbe5f0);
     text-align: center;
     padding: 80px 20px 60px; /* espace sous le header global */
@@ -49,9 +48,17 @@
     margin-bottom: 15px;
 }
 
+.privacy-content .btn-services {
+    margin-top: 20px;
+}
+
 .privacy-content ul {
     margin-left: 20px;
     list-style: disc;
+}
+
+.privacy-content a {
+    text-decoration: underline;
 }
 
 .privacy-content li {
@@ -75,74 +82,15 @@
     margin-bottom: 25px;
 }
 
-/* Bouton partagé par about.html et confidentialite.html (définition unique) */
-.btn-action {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-    color: var(--color-blanc);
-    padding: 12px 25px;
-    border-radius: 10px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.btn-action:hover {
-    background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
-    color: var(--color-tertiary);
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(217, 164, 65, 0.3);
-}
-
-/* Scroll-reveal animation */
-.scroll-reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-.scroll-reveal.active {
-    opacity: 1;
-    transform: translateY(0);
-}
-
 /* Responsive */
 @media (max-width: 992px) {
     .privacy-page {
         padding: 60px 15px 80px;
-    }
-
-    .privacy-section {
-        padding: 30px 20px;
-        margin-bottom: 30px;
-    }
-
-    .privacy-section h2 {
-        font-size: 1.6rem;
-    }
-
-    .privacy-section h3 {
-        font-size: 1.2rem;
-    }
-
-    .btn-action {
-        padding: 10px 20px;
     }
 }
 
 @media (max-width: 576px) {
     .privacy-page {
         padding: 50px 15px 70px;
-    }
-
-    .privacy-section {
-        padding: 25px 15px;
-    }
-
-    .privacy-section h2 {
-        font-size: 1.4rem;
-    }
-
-    .privacy-section h3 {
-        font-size: 1.1rem;
     }
 }

@@ -6,13 +6,13 @@
 main.plan-site {
     background-color: #F5F7FA;
     color: var(--color-primary);
-    padding: 120px 8% 80px;
+    padding: 60px 8% 80px;
 }
 
 /* INTRO */
 .plan-intro {
     text-align: center;
-    margin-bottom: 80px;
+    margin-bottom: 50px;
 }
 
 .plan-intro h1 {
@@ -67,10 +67,9 @@ main.plan-site {
     transition: all 0.3s ease;
 }
 
-.plan-containerul a:hover {
-    background: linear-gradient(135deg, var(--color-secondary), #C2D58E);
+.plan-container ul a:hover {
+    background: var(--color-primary);
     color: #FFF;
-    transform: translateX(6px);
 }
 
 /* ICONES SVG */
@@ -92,7 +91,6 @@ main.plan-site {
 
 .plan-container ul a:hover svg {
     stroke: #fff;
-    transform: scale(1.1);
 }
 
 /* ACTION */
@@ -113,36 +111,6 @@ main.plan-site {
 .plan-action p {
     color: #EAF3FB;
     margin-bottom: 25px;
-}
-
-.btn-plan {
-    display: inline-block;
-    padding: 14px 30px;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-    border-radius: 10px;
-    text-decoration: none;
-    color: #FFF;
-    font-weight: 600;
-    transition: all 0.3s ease;
-}
-
-.btn-plan:hover {
-    background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
-    color: var(--color-tertiary);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(217, 164, 65, 0.4);
-}
-
-/* ANIMATION SCROLL */
-.scroll-reveal {
-    opacity: 0;
-    transform: translateY(50px);
-    transition: all 0.6s ease;
-}
-
-.scroll-reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
 }
 
 /* RESPONSIVE */

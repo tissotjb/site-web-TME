@@ -1,7 +1,7 @@
 <!-- 
 ==============================================
 = portfolio.html
-= Crée par Jean-Baptiste TISSOT
+= Créée par Jean-Baptiste TISSOT
 = REFERENCES ET REALISATIONS
 ==============================================
 -->
@@ -11,63 +11,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Découvrez les références et réalisations de TME : métrés et chiffrages de projets de construction dans le Bassin Toulousain.">
-    <title>Références & Réalisations - TME - Tissot Métrés & Economie</title>
+    <title>Références de métrés et chiffrage à Toulouse et région | TME</title>
+    <meta name="description" content="Découvrez les références de TME : métrés et chiffrages de résidences, équipements publics et bâtiments d'activité autour de Toulouse et dans le Sud-Ouest.">
 
     <!--Balise canonique pour spécifier l'URL de référence de cette page-->
     <link rel="canonical" href="https://tissot-tme.fr/portfolio.html">
 
+    <!-- Icônes et couleur du navigateur -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="assets/medias/logo/icone-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/medias/logo/icone-192.png">
+    <link rel="manifest" href="manifest/manifest.json">
+    <meta name="theme-color" content="#2E4A66">
+
+    <!-- Première page de la visite : affiche l'écran de chargement -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (!sessionStorage.getItem("tmeVisite")) {
+                sessionStorage.setItem("tmeVisite", "1");
+                document.documentElement.classList.add("chargement");
+            }
+        } catch (e) {}
+    </script>
+
     <!--Lien vers les feuilles de style -->
+    <link rel="preload" href="assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
 
     <!-- Balises Open Graph / Twitter Card pour le partage sur réseaux sociaux -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Références & Réalisations - TME - Tissot Métrés & Economie">
-    <meta property="og:description" content="Métrés et chiffrages de projets de construction réalisés dans le Bassin Toulousain.">
-    <meta property="og:image" content="https://tissot-tme.fr/assets/medias/logo/Logo%20Negatif.png">
+    <meta property="og:site_name" content="TME - Tissot Métrés &amp; Economie">
+    <meta property="og:title" content="Références de métrés et chiffrage à Toulouse et région | TME">
+    <meta property="og:description" content="Découvrez les références de TME : métrés et chiffrages de résidences, équipements publics et bâtiments d'activité autour de Toulouse et dans le Sud-Ouest.">
+    <meta property="og:image" content="https://tissot-tme.fr/assets/medias/logo/partage-tme.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://tissot-tme.fr/portfolio.html">
     <meta property="og:locale" content="fr_FR">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Références & Réalisations - TME - Tissot Métrés & Economie">
-    <meta name="twitter:description" content="Métrés et chiffrages de projets de construction réalisés dans le Bassin Toulousain.">
-    <meta name="twitter:image" content="https://tissot-tme.fr/assets/medias/logo/Logo%20Negatif.png">
 
-    <!-- Données structurée pour référencement Google -->
-     <script type="application/ld+json">
+    <!-- Données structurées pour référencement Google -->
+    <script type="application/ld+json">
     {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    "name": "Réalisations et références de TME",
-    "itemListElement": [
-        {
-        "@type": "CreativeWork",
-        "position": 1,
-        "name": "Projet de métrés GO/TCE - Toulouse",
-        "description": "Réalisation complète des métrés gros œuvre et second œuvre pour un immeuble résidentiel."
-        },
-        {
-        "@type": "CreativeWork",
-        "position": 2,
-        "name": "Vérification de devis - Cabinet ALAYRAC",
-        "description": "Comparaison et validation technique des devis d'expertise sinistre."
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Références et réalisations de TME",
+        "url": "https://tissot-tme.fr/portfolio.html",
+        "description": "Projets de construction étudiés par TME : métrés seuls, métrés et chiffrages.",
+        "about": {
+            "@id": "https://tissot-tme.fr/#entreprise"
         }
-    ]
     }
     </script>
-
 </head>
-
-<div id="portfolio-modal" class="modal hidden">
-    <div class="modal-overlay"></div>
-
-    <div class="modal-content">
-        <button class="modal-close">&times;</button>
-
-        <div class="modal-body">
-            <!-- contenu injecté en JS -->
-        </div>
-    </div>
-</div>
 
 <body>
     <div data-include="partials/header.html"></div>
@@ -76,9 +73,9 @@
     <main class="portfolio-page">
         
         <section class="portfolio-header">
-            <h1>Références & Réalisations</h1>
+            <h1>Références &amp; Réalisations</h1>
             <p>Découvrez quelques-uns des projets étudiés par TME</p>
-            <p> Cliquez sur la miniature pour en savoir plus </p>
+            <p>Cliquez sur un projet pour en savoir plus</p>
         </section>
 
         <section class="portfolio-container">
@@ -89,13 +86,13 @@
 
         <section class="portfolio-container">
             <!-- Chargement des cartes par fichier js -->
-             <h2>Métrés & Chiffrages</h2>
+             <h2>Métrés &amp; Chiffrages</h2>
              <div class="portfolio-grid" id="metres-chiffrages"></div>
         </section>
 
         <section class="portfolio-container">
             <!-- Chargement des cartes par fichier js -->
-             <h2>Economie de la construction (a venir prochainement)</h2>
+             <h2>Économie de la construction (à venir prochainement)</h2>
              <div class="portfolio-grid" id="economie"></div>
         </section>
 
@@ -103,9 +100,18 @@
 
     <div data-include="partials/confiance.html"></div>
 
+    <!-- Fiche détaillée d'un projet, contenu injecté par portfolio.js -->
+    <dialog id="portfolio-modal" class="modal" aria-labelledby="modal-titre">
+        <div class="modal-content">
+            <button type="button" class="modal-close" aria-label="Fermer la fiche">&times;</button>
+            <div class="modal-body"></div>
+        </div>
+    </dialog>
+
     <div data-include="partials/footer.html"></div>
 
     <script src="assets/js/portfolio.js" defer></script>
+    <script src="assets/js/cookies.js" defer></script>
     <script src="assets/js/includes.js" defer></script>
     <script src="assets/js/main.js" defer></script>
 </body>

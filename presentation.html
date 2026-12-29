@@ -1,7 +1,7 @@
 <!-- 
 ==============================================
 = presentation.html
-= Crée par Jean-Baptiste TISSOT
+= Créée par Jean-Baptiste TISSOT
 = PAGE DU CREATEUR
 ==============================================
 -->
@@ -11,47 +11,71 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Jean-Baptiste Tissot, fondateur de TME, métreur vérificateur et économiste de la construction indépendant dans le Bassin Toulousain.">
-    <title>Le fondateur - TME - Tissot Métrés & Economie</title>
+    <title>Jean-Baptiste Tissot, métreur et économiste | TME Toulouse</title>
+    <meta name="description" content="Jean-Baptiste Tissot, fondateur de TME : ingénieur bâtiment, métreur vérificateur et économiste de la construction indépendant dans le Bassin Toulousain.">
 
     <!--Balise canonique pour spécifier l'URL de référence de cette page-->
     <link rel="canonical" href="https://tissot-tme.fr/presentation.html">
 
+    <!-- Icônes et couleur du navigateur -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="assets/medias/logo/icone-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/medias/logo/icone-192.png">
+    <link rel="manifest" href="manifest/manifest.json">
+    <meta name="theme-color" content="#2E4A66">
+
+    <!-- Première page de la visite : affiche l'écran de chargement -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (!sessionStorage.getItem("tmeVisite")) {
+                sessionStorage.setItem("tmeVisite", "1");
+                document.documentElement.classList.add("chargement");
+            }
+        } catch (e) {}
+    </script>
+
     <!--Lien vers les feuilles de style -->
+    <link rel="preload" href="assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
 
     <!-- Balises Open Graph / Twitter Card pour le partage sur réseaux sociaux -->
-    <meta property="og:type" content="profile">
-    <meta property="og:title" content="Le fondateur - TME - Tissot Métrés & Economie">
-    <meta property="og:description" content="Jean-Baptiste Tissot, métreur vérificateur et économiste de la construction indépendant dans le Bassin Toulousain.">
-    <meta property="og:image" content="https://tissot-tme.fr/assets/medias/images/Photo-profil.webp">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="TME - Tissot Métrés &amp; Economie">
+    <meta property="og:title" content="Jean-Baptiste Tissot, métreur et économiste | TME Toulouse">
+    <meta property="og:description" content="Jean-Baptiste Tissot, fondateur de TME : ingénieur bâtiment, métreur vérificateur et économiste de la construction indépendant dans le Bassin Toulousain.">
+    <meta property="og:image" content="https://tissot-tme.fr/assets/medias/logo/partage-tme.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://tissot-tme.fr/presentation.html">
     <meta property="og:locale" content="fr_FR">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Le fondateur - TME - Tissot Métrés & Economie">
-    <meta name="twitter:description" content="Jean-Baptiste Tissot, métreur vérificateur et économiste de la construction indépendant dans le Bassin Toulousain.">
-    <meta name="twitter:image" content="https://tissot-tme.fr/assets/medias/images/Photo-profil.webp">
 
-    <!-- Données structurée pour référencement Google -->
+    <!-- Données structurées pour référencement Google -->
     <script type="application/ld+json">
     {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Jean-Baptiste Tissot",
-    "jobTitle": "Fondateur - Métreur vérificateur",
-    "worksFor": {
-        "@type": "Organization",
-        "name": "TME - Tissot Métrés & Économie"
-    },
-    "alumniOf": "CORTEC Maîtrise d’Oeuvre",
-    "email": "tissot.tme@gmail.com",
-    "sameAs": [
-        "https://www.linkedin.com/in/jean-baptiste-tissot/"
-    ],
-    "description": "Économiste de la construction et métreur vérificateur indépendant, spécialisé dans la précision et la fiabilité des métrés et estimations."
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "url": "https://tissot-tme.fr/presentation.html",
+        "mainEntity": {
+            "@type": "Person",
+            "@id": "https://tissot-tme.fr/presentation.html#fondateur",
+            "name": "Jean-Baptiste Tissot",
+            "jobTitle": "Métreur vérificateur et économiste de la construction",
+            "image": "https://tissot-tme.fr/assets/medias/images/Photo-profil.webp",
+            "worksFor": {
+                "@type": "ProfessionalService",
+                "@id": "https://tissot-tme.fr/#entreprise",
+                "name": "TME - Tissot Métrés &amp; Economie",
+                "url": "https://tissot-tme.fr/"
+            },
+            "email": "tissot.tme@gmail.com",
+            "sameAs": [
+                "https://www.linkedin.com/in/jean-baptiste-tissot/"
+            ]
+        }
     }
     </script>
-
 </head>
 <body>
     <div data-include="partials/header.html"></div>
@@ -60,18 +84,18 @@
     <main>
         <section class="createur-intro scroll-reveal">
             <div class="portrait">
-                <img src="assets/medias/images/Photo-profil.webp" alt="Photo de Jean-Baptiste TISSOT - Fondateur de TME">
+                <img src="assets/medias/images/Photo-profil.webp" alt="Jean-Baptiste Tissot, fondateur de TME" width="800" height="935">
             </div>
             <div class="bio">
                 <h1>Jean-Baptiste TISSOT</h1>
-                <h2><em>Fondateur de TME - Tissot Métrés & Economie</em></h2>
+                <h2><em>Fondateur de TME - Tissot Métrés &amp; Economie</em></h2>
                 <p>
                     De formation Ingénieur Bâtiment et fort d'une expérience réussie dans le domaine des
-                    études de prix et de l'économie de la construction, j'accompagne les entreprises, maîtres d'oeuvre et maîtres d'ouvrages
+                    études de prix et de l'économie de la construction, j'accompagne les entreprises, maîtres d'œuvre et maîtres d'ouvrage
                     dans la maîtrise financière et technique de leurs projets.
                 </p>
                 <p>    
-                    <strong>Mon objectif :</strong> Garantir la précision des métrés, la fiabilité des etudes et la cohérence financière des projets.
+                    <strong>Mon objectif :</strong> Garantir la précision des métrés, la fiabilité des études et la cohérence financière des projets.
                 </p>
             </div>
         </section>
@@ -90,9 +114,9 @@
                 <tbody>
                     <tr>
                         <td data-label="Période">Depuis 2025</td>
-                        <td data-label="Entreprise"><strong><a href="https://www.linkedin.com/company/tme-tissot-m%C3%A9tr%C3%A9s-economie/" target="_blank" rel="noopener noreferrer">TME - Tissot Métrés & Economie</a></strong></td>
+                        <td data-label="Entreprise"><strong><a href="https://www.linkedin.com/company/tme-tissot-m%C3%A9tr%C3%A9s-economie/" target="_blank" rel="noopener noreferrer">TME - Tissot Métrés &amp; Economie</a></strong></td>
                         <td data-label="Poste">Fondateur / Métreur vérificateur</td>
-                        <td data-label="Missions">Réalisation de métrés GO et TCE, estimations de projet et vérification / comparaisons de devis.</td>
+                        <td data-label="Missions">Réalisation de métrés GO et TCE, estimations de projet et vérification / comparaison de devis.</td>
                     </tr>
                     <tr>
                         <td data-label="Période">2024</td>
@@ -102,22 +126,22 @@
                     </tr>
                     <tr>
                         <td data-label="Période">2022 - 2023</td>
-                        <td data-label="Entreprise"><strong><a href="https://www.cortec-moe.fr/" target="_blank" rel="noopener noreferrer">CORTEC Maîtrise d'Oeuvre</a></strong></td>
-                        <td data-label="Poste">Economiste de la construction</td>
+                        <td data-label="Entreprise"><strong><a href="https://www.cortec-moe.fr/" target="_blank" rel="noopener noreferrer">CORTEC Maîtrise d'Œuvre</a></strong></td>
+                        <td data-label="Poste">Économiste de la construction</td>
                         <td data-label="Missions">Chargé de projet bâtiment, suivi des projets de permis jusqu'au démarrage des travaux.</td>
                     </tr>
                     <tr>
                         <td data-label="Période">2019 - 2022</td>
-                        <td data-label="Entreprise"><strong><a href="https://groupe-gb.fr/gbmp/" target="_blank" rel="noopener noreferrer">GBMP - Générale de Bâtiment Midi-Pyrenées</a></strong></td>
-                        <td data-label="Poste">Ingénieur Etudes de prix & Méthodes</td>
-                        <td data-label="Missions">Réponse aux appels d'offre publics / privés, montage des dossiers de réponses et passations aux équipes travaux.</td>
+                        <td data-label="Entreprise"><strong><a href="https://groupe-gb.fr/gbmp/" target="_blank" rel="noopener noreferrer">GBMP - Générale de Bâtiment Midi-Pyrénées</a></strong></td>
+                        <td data-label="Poste">Ingénieur Études de prix & Méthodes</td>
+                        <td data-label="Missions">Réponse aux appels d'offres publics / privés, montage des dossiers de réponses et passations aux équipes travaux.</td>
                     </tr>
                 </tbody>
             </table>
         </section>
 
         <section class="createur-contact scroll-reveal">
-            <h2>Vous souhaitez échanger sur votre projet?</h2>
+            <h2>Vous souhaitez échanger sur votre projet ?</h2>
             <p>Contactez-moi dès aujourd'hui pour un accompagnement personnalisé et réactif.</p>
             <a href="contact.html" class="btn-contact">Prendre contact</a>
         </section>
@@ -126,6 +150,7 @@
 
     <div data-include="partials/footer.html"></div>
 
+    <script src="assets/js/cookies.js" defer></script>
     <script src="assets/js/includes.js" defer></script>
     <script src="assets/js/main.js" defer></script>
 </body>

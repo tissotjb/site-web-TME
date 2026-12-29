@@ -1,7 +1,7 @@
 <!-- 
 ==============================================
 = plan-du-site.html
-= Crée par Jean-Baptiste TISSOT
+= Créée par Jean-Baptiste TISSOT
 = PLAN DU SITE ACCESSIBLE UTILISATEUR
 ==============================================
 -->
@@ -11,13 +11,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Plan du site TME - Tissot Métrés & Economie : retrouvez facilement toutes les pages et informations du site.">
-    <title>Plan du site - TME - Tissot Métrés & Economie</title>
+    <title>Plan du site - TME - Tissot Métrés &amp; Economie</title>
+    <meta name="description" content="Plan du site TME - Tissot Métrés &amp; Economie : retrouvez facilement toutes les pages et informations du site.">
 
     <!--Balise canonique pour spécifier l'URL de référence de cette page-->
     <link rel="canonical" href="https://tissot-tme.fr/plan-du-site.html">
 
+    <!-- Icônes et couleur du navigateur -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="assets/medias/logo/icone-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/medias/logo/icone-192.png">
+    <link rel="manifest" href="manifest/manifest.json">
+    <meta name="theme-color" content="#2E4A66">
+
+    <!-- Première page de la visite : affiche l'écran de chargement -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (!sessionStorage.getItem("tmeVisite")) {
+                sessionStorage.setItem("tmeVisite", "1");
+                document.documentElement.classList.add("chargement");
+            }
+        } catch (e) {}
+    </script>
+
     <!--Lien vers les feuilles de style -->
+    <link rel="preload" href="assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
 
     <!-- Données structurée pour référencement Google -->
@@ -30,7 +49,6 @@
     "description": "Plan du site TME - Tissot Métrés & Économie."
     }
     </script>
-
 </head>
 <body>
     <div data-include="partials/header.html"></div>
@@ -50,7 +68,7 @@
                 <!-- Bloc 1 -->
                 <ul>
                     <li>
-                        <a href="index.html">
+                        <a href="./">
                             <span class="icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                     <path d="M3 9.5L12 3l9 6.5V21a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/>
@@ -138,14 +156,13 @@
                         </a>
                     </li>
                     <li>
-                        <a href="404.html">
+                        <a href="conditions-vente.html">
                             <span class="icon">
                                 <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <circle cx="12" cy="12" r="10"/>
-                                    <path d="M9 9l6 6m0-6l-6 6"/>
+                                    <path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h8"/>
                                 </svg>
                             </span>
-                            Page 404
+                            Conditions générales de vente
                         </a>
                     </li>
                 </ul>
@@ -163,6 +180,7 @@
 
     <div data-include="partials/footer.html"></div>
 
+    <script src="assets/js/cookies.js" defer></script>
     <script src="assets/js/includes.js" defer></script>
     <script src="assets/js/main.js" defer></script>
 </body>

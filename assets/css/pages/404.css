@@ -12,24 +12,6 @@
     position: relative;
 }
 
-/* Effet décoratif subtil en arrière-plan */
-.error-404::before {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: linear-gradient(circle at center, rgba(255, 255, 255, 0.05), transparent 60%);
-    animation: rotateBG 20s linear infinite;
-    z-index: 0;
-}
-
-@keyframes rotateBG {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg);}
-}
-
 /* Conteneur principal */
 .container-404 {
     position: relative;
@@ -43,31 +25,12 @@
     animation: fadeInUp 1s ease-out forwards;
 }
 
-/* Effet d'apparition fluide */
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 /* Titre 404 */
 .container-404 h1 {
     font-size: 8rem;
     margin: 0;
     font-weight: 700;
     color: var(--color-secondary);
-    text-shadow: 0 0 15px rgba(151, 193, 225, 0.5);
-    animation: glow 2.5s ease-in-out infinite alternate;
-}
-
-@keyframes glow {
-    from { text-shadow: 0 0 10px rgba(151, 193, 225, 0.4); }
-    to { text-shadow: 0 0 25px rgba(151, 193, 225, 0.9); }
 }
 
 /* Sous-titre */
@@ -82,26 +45,6 @@
     font-size: 1rem;
     color: rgba(255, 255, 255, 0.85);
     margin-bottom: 1.5rem;
-}
-
-/* Bouton principal */
-.btn-primary {
-    display: inline-block;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-    color: var(--color-blanc);
-    padding: 0.9rem 1.8rem;
-    border-radius: 10px;
-    font-weight: 600;
-    text-decoration: none;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 15px rgba(151, 193, 225, 0.4);
-}
-
-.btn-primary:hover {
-    background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
-    color: var(--color-tertiary);
-    transform: translateY(-3px);
-    box-shadow: 0 6px 20px rgba(217, 164, 65, 0.4);
 }
 
 /* Suggestions */

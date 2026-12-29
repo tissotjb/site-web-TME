@@ -20,12 +20,10 @@
 .portfolio-header::after{
     content: "";
     display: block;
-    position: absolute;
-    left: 25%;
     width: 50%;
     height: 4px;
     background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
-    margin-top: 8px;
+    margin: 8px auto 0;
     border-radius: 2px;
 }
 
@@ -36,7 +34,7 @@
   gap: 1rem ;
   max-width: 90%;
   margin: 0 auto;
-  padding: 4rem 1.5rem;
+  padding: 2.5rem 1.5rem;
 }
 
 .portfolio-container h2 {
@@ -71,127 +69,130 @@
   object-position: center;
 }
 
-/* CONTENU DETAIL (masqué par défaut) */
-
+/* TITRE toujours visible, le détail apparaît au survol */
 .card-content {
   position: absolute;
   inset: 0;
-
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-
-  text-align: center;
+  justify-content: flex-end;
   padding: 20px;
-
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(3px);
-
-  opacity: 0;
-  transition: opacity 0.35s ease;
+  background: linear-gradient(to top, rgba(0, 20, 40, 0.92), rgba(0, 20, 40, 0.6) 40%, rgba(0, 20, 40, 0) 75%);
 }
 
 .card-content h3 {
   color: #fff;
-  font-size: 1.1 rem;
-  margin-bottom: 8px;
+  font-size: 1.1rem;
+  line-height: 1.3;
+}
+
+.card-content h3 button {
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Le bouton couvre toute la carte */
+.card-content h3 button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card-content h3 button:focus-visible {
+  outline: none;
+}
+
+.portfolio-card:focus-within:has(:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 .card-content p {
-  color: #ddd;
-  font-size: 0.9 rem;
+  color: #eee;
+  font-size: 0.95rem;
+  margin-top: 6px;
 }
 
-/* HOVER DESKTOP */
+.card-image img {
+  transition: transform 0.4s ease;
+}
 
 @media (hover: hover) {
-  .portfolio-card:hover img {
-    transform: scale(1.08);
+  .card-content p {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.35s ease, margin-top 0.35s ease;
   }
 
-  .portfolio-card:hover .card-content {
+  .portfolio-card:hover .card-content p,
+  .portfolio-card:focus-within .card-content p {
+    max-height: 100px;
+    margin-top: 6px;
     opacity: 1;
   }
+
+  .portfolio-card:hover img {
+    transform: scale(1.04);
+  }
 }
 
-/* MOBILE : clic via focus */
-.portfolio-card:focus-within .card-content {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* CSS pour fenetre Popup référence */
+/* FICHE PROJET (élément <dialog>) */
 .modal {
-  position: fixed;
-  top: 1%;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  display: none;
-  z-index: 999;
+  width: calc(100% - 30px);
+  max-width: 800px;
+  max-height: 90vh;
+  margin: auto;
+  border: none;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-tertiary);
+  overflow-y: auto;
 }
 
-.modal.show {
-  display: block;
-}
-
-.modal-overlay {
-  position: absolute;
-  width: 100%;
-  height: 100%;
+.modal::backdrop {
   background: rgba(0, 0, 0, 0.6);
 }
 
+/* Bloque le défilement de la page derrière la fiche */
+html:has(.modal[open]) {
+  overflow: hidden;
+}
+
 .modal-content {
-  position: relative;
-  max-width: 800px;
-  margin: 5% auto;
-  background: #fff;
-  padding: 2rem;
-  border-radius: 10px;
-  z-index: 2;
+  padding: 1.5rem;
+}
+
+.modal-body h2 {
+  color: var(--color-primary);
+  font-size: 1.4rem;
+  margin: 0 50px 1rem 0;
+}
+
+.modal-body img {
+  width: 100%;
+  margin-bottom: 1rem;
+  border-radius: 6px;
 }
 
 .modal-close {
-  position: absolute;
+  position: sticky;
+  float: right;
   top: 10px;
-  right: 15px;
-  font-size: 2rem;
-  background: none;
-  border: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 1.6rem;
+  line-height: 1;
   cursor: pointer;
 }
 
 /* RESPONSIVE */
 @media (max-width: 768px) {
-  .card-content {
-    padding: 1.5rem;
-  }
-
-  .card-content h3 {
-    font-size: 1.1rem;
-  }
-
-  .card-content p {
-    font-size: 0.95rem;
-  }
-
   .portfolio-card {
     height: 200px;
-  }
-}
-
-@media (hover: none) {
-  .card-content {
-    opacity: 1;
-    background: linear-gradient(
-      to top,
-      rgba(0, 0, 0, 0.7),
-      rgba(0, 0, 0, 0.1)
-    );
-    justify-content: flex-end;
-    padding-bottom: 20px;
   }
 }
 
@@ -216,20 +217,19 @@
   text-align: center;
 }
 
-.portfolio h3 {
+.portfolio h2 {
   font-size: 2rem;
-  font-weight: 600;
-  color: #222;
+  color: var(--color-primary);
   margin-bottom: 50px;
   position: relative;
 }
 
-.portfolio h3::after {
+.portfolio h2::after {
   content: "";
   display: block;
   width: 60px;
   height: 3px;
-  background: #0078ff;
+  background: var(--color-secondary);
   margin: 10px auto 0;
   border-radius: 2px;
 }
@@ -252,61 +252,59 @@
 }
 
 .project:hover {
-  transform: translateY(-5px);
   box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
 }
 
 /* ====== Image du projet ====== */
 .project-image img {
   width: 100%;
-  height: 100%;
+  height: 260px;
   object-fit: cover;
   display: block;
   transition: transform 0.4s ease;
 }
 
 .project:hover .project-image img {
-  transform: scale(1.1);
+  transform: scale(1.04);
 }
 
-/* ====== Overlay ====== */
+/* ====== Titre toujours visible, détail au survol ====== */
 .overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(20, 20, 20, 0.8);
-  color: #fff;
+  inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  transition: opacity 0.4s ease;
+  justify-content: flex-end;
   padding: 20px;
-  text-align: center;
-}
-
-.project:hover .overlay {
-  opacity: 1;
-}
-
-.overlay h4 {
-  font-size: 1.3rem;
-  margin-bottom: 10px;
-  font-weight: 600;
+  background: linear-gradient(to top, rgba(0, 20, 40, 0.92), rgba(0, 20, 40, 0.6) 45%, rgba(0, 20, 40, 0) 80%);
   color: #fff;
+  text-align: left;
+}
+
+.overlay h3 {
+  font-size: 1.15rem;
+  line-height: 1.3;
 }
 
 .overlay p {
   font-size: 0.95rem;
-  margin: 5px 0;
-  color: #ddd;
+  margin-top: 6px;
+  color: #eee;
 }
 
-.overlay strong {
-  color: #fff;
+@media (hover: hover) {
+  .overlay p {
+    max-height: 0;
+    margin-top: 0;
+    opacity: 0;
+    transition: max-height 0.35s ease, opacity 0.35s ease, margin-top 0.35s ease;
+  }
+
+  .project:hover .overlay p {
+    max-height: 80px;
+    margin-top: 6px;
+    opacity: 1;
+  }
 }
 
 /* ====== Responsive ====== */
@@ -315,16 +313,8 @@
     padding: 60px 5%;
   }
 
-  .portfolio h3 {
+  .portfolio h2 {
     font-size: 1.7rem;
-  }
-
-  .overlay {
-    padding: 15px;
-  }
-
-  .overlay h4 {
-    font-size: 1.1rem;
   }
 }
 

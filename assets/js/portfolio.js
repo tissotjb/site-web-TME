@@ -1,82 +1,65 @@
+// assets/js/portfolio.js
+// Affiche les projets de data/portfolio.json et leur fiche détaillée
+
 document.addEventListener("DOMContentLoaded", () => {
-  fetch("data/portfolio.json")
-    .then(response => {
-      if (!response.ok) throw new Error("Erreur de chargement du JSON");
-      return response.json();
-    })
-    .then(data => {
-      data.forEach(projet => {
-        const container = document.getElementById(projet.categorie);
-        const card = document.createElement("article");
-        card.classList.add("portfolio-card");
+    const modal = document.getElementById("portfolio-modal");
+    const modalBody = modal.querySelector(".modal-body");
 
-        card.innerHTML = `
-          <div class="card-image">
-            <img src="${projet.image}" alt="${projet.titre}" loading="lazy">
-          </div>
-          <div class="card-content">
-            <h3>${projet.titre}</h3>
-            <p>${projet.description}</p>
-          </div>
+    // <dialog> gère le focus, la touche Echap et l'affichage au-dessus du header
+    function openModal(projet) {
+        modalBody.innerHTML = `
+            <h2 id="modal-titre">${projet.titre}</h2>
+            <img src="${projet.image}" alt="${projet.titre}">
+            <p><strong>Description :</strong> ${projet.description}</p>
+            <p><strong>Adresse :</strong> ${projet.adresse}</p>
+            <p><strong>${projet.surface.replace(/ ?:/, " :</strong>")}</p>
         `;
+        modal.showModal();
+        modal.scrollTop = 0;
+    }
 
-        card.addEventListener("click", () => openModal(projet))
-
-        container.appendChild(card);
-      });
-
-      // 🎯 Apparition fluide avec Intersection Observer
-      const observer = new IntersectionObserver(
-        (entries, observer) => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("visible");
-              observer.unobserve(entry.target); // Pour éviter de le rejouer à chaque scroll
-            }
-          });
-        },
-        { threshold: 0.2 }
-      );
-
-      document.querySelectorAll(".portfolio-card").forEach(card => {
-        observer.observe(card);
-      });
-    })
-    .catch(error => {
-      document.querySelectorAll(".portfolio-grid").forEach(grid => {
-        grid.innerHTML = `<p class="error">Impossible de charger les projets 😕</p>`;
-      });
-      console.error(error);
+    modal.querySelector(".modal-close").addEventListener("click", () => modal.close());
+    modal.addEventListener("click", e => {
+        if (e.target === modal) modal.close(); // clic en dehors de la fiche
     });
-  
-  const modal = document.getElementById("portfolio-modal");
-  const modalBody = modal.querySelector(".modal-body");
-  const closeBtn = modal.querySelector(".modal-close");
-  const overlay = modal.querySelector(".modal-overlay");
 
-  function openModal(projet) {
-    modalBody.innerHTML = `
-    <h2>${projet.titre}</h2>
-    <img src="${projet.image}" alt="${projet.titre}" style="width:100%; margin-bottom:1rem;">
-    <p><strong>Description :</strong> ${projet.description}</p>
-    <p><strong>Adresse :</strong> ${projet.adresse}</p>
-    <p><strong>Surface :</strong> ${projet.surface}</p>
-    `;
+    fetch("data/portfolio.json")
+        .then(response => {
+            if (!response.ok) throw new Error("Erreur de chargement du JSON");
+            return response.json();
+        })
+        .then(data => {
+            // Apparition fluide
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("visible");
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.2 });
 
-    modal.classList.add("show");
-  }
-
-  // Fermeture
-  function closeModal() {
-    modal.classList.remove("show");
-  }
-
-  closeBtn.addEventListener("click", closeModal);
-  overlay.addEventListener("click", closeModal);
-
-  // ESC clavier
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
-  });
+            data.forEach(projet => {
+                const card = document.createElement("article");
+                card.classList.add("portfolio-card");
+                card.innerHTML = `
+                    <div class="card-image">
+                        <img src="${projet.image}" alt="" loading="lazy">
+                    </div>
+                    <div class="card-content">
+                        <h3><button type="button" aria-haspopup="dialog">${projet.titre}</button></h3>
+                        <p>${projet.description}</p>
+                    </div>
+                `;
+                card.querySelector("button").addEventListener("click", () => openModal(projet));
+                document.getElementById(projet.categorie).appendChild(card);
+                observer.observe(card);
+            });
+        })
+        .catch(error => {
+            document.querySelectorAll(".portfolio-grid").forEach(grid => {
+                grid.innerHTML = `<p class="error">Impossible de charger les projets</p>`;
+            });
+            console.error(error);
+        });
 });
-

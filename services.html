@@ -1,7 +1,7 @@
 <!-- 
 ==============================================
 = services.html
-= Crée par Jean-Baptiste TISSOT
+= Créée par Jean-Baptiste TISSOT
 = DETAILS DES SERVICES DE L'ENTREPRISE
 ==============================================
 -->
@@ -11,53 +11,194 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Métrés GO/TCE, estimation et chiffrage de projet, modélisation de structure et économie de la construction : découvrez les services de TME dans le Bassin Toulousain.">
-    <title>Services - Tissot Métrés & Economie</title>
+    <title>Métrés, chiffrage et économie de la construction | TME</title>
+    <meta name="description" content="Métrés gros œuvre et TCE, estimation et chiffrage, économie de la construction et modélisation Revit : les prestations de TME dans le Bassin Toulousain.">
 
     <!--Balise canonique pour spécifier l'URL de référence de cette page-->
     <link rel="canonical" href="https://tissot-tme.fr/services.html">
 
+    <!-- Icônes et couleur du navigateur -->
+    <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+    <link rel="icon" type="image/png" href="assets/medias/logo/icone-192.png" sizes="192x192">
+    <link rel="apple-touch-icon" href="assets/medias/logo/icone-192.png">
+    <link rel="manifest" href="manifest/manifest.json">
+    <meta name="theme-color" content="#2E4A66">
+
+    <!-- Première page de la visite : affiche l'écran de chargement -->
+    <script>
+        document.documentElement.classList.add("js");
+        try {
+            if (!sessionStorage.getItem("tmeVisite")) {
+                sessionStorage.setItem("tmeVisite", "1");
+                document.documentElement.classList.add("chargement");
+            }
+        } catch (e) {}
+    </script>
+
     <!--Lien vers les feuilles de style -->
+    <link rel="preload" href="assets/fonts/Montserrat.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/main.css">
 
     <!-- Balises Open Graph / Twitter Card pour le partage sur réseaux sociaux -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Services - Tissot Métrés & Economie">
-    <meta property="og:description" content="Métrés, estimation, modélisation et économie de la construction dans le Bassin Toulousain.">
-    <meta property="og:image" content="https://tissot-tme.fr/assets/medias/logo/Logo%20Negatif.png">
+    <meta property="og:site_name" content="TME - Tissot Métrés &amp; Economie">
+    <meta property="og:title" content="Métrés, chiffrage et économie de la construction | TME">
+    <meta property="og:description" content="Métrés gros œuvre et TCE, estimation et chiffrage, économie de la construction et modélisation Revit : les prestations de TME dans le Bassin Toulousain.">
+    <meta property="og:image" content="https://tissot-tme.fr/assets/medias/logo/partage-tme.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:url" content="https://tissot-tme.fr/services.html">
     <meta property="og:locale" content="fr_FR">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Services - Tissot Métrés & Economie">
-    <meta name="twitter:description" content="Métrés, estimation, modélisation et économie de la construction dans le Bassin Toulousain.">
-    <meta name="twitter:image" content="https://tissot-tme.fr/assets/medias/logo/Logo%20Negatif.png">
 
-    <!-- Données structurées pour référencement Google-->
+    <!-- Données structurées pour référencement Google -->
     <script type="application/ld+json">
     {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "serviceType": "Métrés, estimations et vérifications de devis",
-    "provider": {
-        "@type": "LocalBusiness",
-        "name": "TME - Tissot Métrés & Économie",
-        "url": "https://tissot-tme.fr"
-    },
-    "areaServed": ["Haute-Garonne", "Gers", "Tarn-et-Garonne", "Tarn"],
-    "description": "Prestations de métrés tous corps d'état, estimations financières de projets, et vérification de devis pour les professionnels du bâtiment.",
-    "offers": {
-        "@type": "Offer",
-        "priceCurrency": "EUR",
-        "availability": "https://schema.org/InStock"
-    }
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Prestations de TME",
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "item": {
+                    "@type": "Service",
+                    "name": "Métrés gros œuvre et tous corps d'état",
+                    "description": "Réalisation de métrés précis sur les lots de votre choix, pour tous types de projets.",
+                    "provider": {
+                        "@type": "ProfessionalService",
+                        "@id": "https://tissot-tme.fr/#entreprise",
+                        "name": "TME - Tissot Métrés & Economie",
+                        "url": "https://tissot-tme.fr/"
+                    },
+                    "areaServed": [
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Haute-Garonne"
+                        },
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Gers"
+                        },
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Tarn-et-Garonne"
+                        },
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Tarn"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 2,
+                "item": {
+                    "@type": "Service",
+                    "name": "Estimation et chiffrage de projet",
+                    "description": "Évaluation détaillée des coûts par lot ou TCE sur la base de vos documents.",
+                    "provider": {
+                        "@type": "ProfessionalService",
+                        "@id": "https://tissot-tme.fr/#entreprise",
+                        "name": "TME - Tissot Métrés & Economie",
+                        "url": "https://tissot-tme.fr/"
+                    },
+                    "areaServed": [
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Haute-Garonne"
+                        },
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Gers"
+                        },
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Tarn-et-Garonne"
+                        },
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Tarn"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
+                "item": {
+                    "@type": "Service",
+                    "name": "Modélisation Revit des structures",
+                    "description": "Réalisation d'une maquette numérique de structure, LOD 100 à 300.",
+                    "provider": {
+                        "@type": "ProfessionalService",
+                        "@id": "https://tissot-tme.fr/#entreprise",
+                        "name": "TME - Tissot Métrés & Economie",
+                        "url": "https://tissot-tme.fr/"
+                    },
+                    "areaServed": [
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Haute-Garonne"
+                        },
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Gers"
+                        },
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Tarn-et-Garonne"
+                        },
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Tarn"
+                        }
+                    ]
+                }
+            },
+            {
+                "@type": "ListItem",
+                "position": 4,
+                "item": {
+                    "@type": "Service",
+                    "name": "Économie de la construction sans DET",
+                    "description": "Estimations ESQ, APS, APD et PRO, CCTP, DPGF, analyse des offres et assistance ACT.",
+                    "provider": {
+                        "@type": "ProfessionalService",
+                        "@id": "https://tissot-tme.fr/#entreprise",
+                        "name": "TME - Tissot Métrés & Economie",
+                        "url": "https://tissot-tme.fr/"
+                    },
+                    "areaServed": [
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Haute-Garonne"
+                        },
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Gers"
+                        },
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Tarn-et-Garonne"
+                        },
+                        {
+                            "@type": "AdministrativeArea",
+                            "name": "Tarn"
+                        }
+                    ]
+                }
+            }
+        ]
     }
     </script>
-
 </head>
 <body>
     <div data-include="partials/header.html"></div>
 
     <!-- Contenu principal de la page -->
+    <main>
     <section class="services-detail">
         <div class="container">
             <h1>Mes Services</h1>
@@ -70,9 +211,9 @@
                 <div class="service-card left">
                     <div class="service-bg service-bg--batiment"></div>
                     <div class="service-content">
-                        <h3>Métrés GO et Tous Corps d'Etat</h3>
-                        <p>Réalisation de métrés précis sur les lots de votre choix, pour tous types de projets</p>
-                        <p>Vous permet d'assurer une estimation ou un chiffrage fiable et un suivi rigoureux</p>
+                        <h3>Métrés GO et tous corps d'état</h3>
+                        <p>Réalisation de métrés précis sur les lots de votre choix, pour tous types de projets.</p>
+                        <p>Vous disposez ainsi d'une base fiable pour votre estimation ou votre chiffrage, et d'un suivi rigoureux.</p>
                     </div>
                 </div>
 
@@ -81,17 +222,17 @@
                     <div class="service-bg service-bg--estimation"></div>
                     <div class="service-content">
                         <h3>Estimation et chiffrage de projet</h3>
-                        <p>Evaluation détaillée des coûts par lot ou TCE sur la base de vos documents</p>
-                        <p>Chiffrage de gros-oeuvre au déboursé</p>
-                        <p>TME vous aide à budgétiser et sécuriser votre projet dès sa conception ou lors de vos réponses aux appels d'offres</p>
+                        <p>Évaluation détaillée des coûts par lot ou TCE, sur la base de vos documents.</p>
+                        <p>Chiffrage du gros œuvre au déboursé.</p>
+                        <p>TME vous aide à budgétiser et sécuriser votre projet dès sa conception ou lors de vos réponses aux appels d'offres.</p>
                     </div>
                 </div>
 
                 <div class="service-card left">
                     <div class="service-bg service-bg--maquette"></div>
                     <div class="service-content">
-                        <h3>Modélisation REVIT des structures</h3>
-                        <p>Réalisation d'une maquette numérique de structure de vos projets</p>
+                        <h3>Modélisation Revit des structures</h3>
+                        <p>Réalisation d'une maquette numérique de structure de vos projets.</p>
                         <p>LOD 100 à 300 </p>
                     </div>
                 </div>
@@ -99,9 +240,9 @@
                 <div class="service-card right">
                     <div class="service-bg service-bg--verif"></div>
                     <div class="service-content">
-                        <h3>Economie de la Construction sans DET</h3>
+                        <h3>Économie de la construction sans DET</h3>
                         <p>Estimation ESQ / APS / APD / PRO</p>
-                        <p>Elaboration des CCTP et DPGF</p>
+                        <p>Élaboration des CCTP et DPGF</p>
                         <p>Quantitatif TCE et décomposition des coûts</p>
                         <p>Analyse technique et financière des offres</p>
                         <p>Optimisation en phase conception</p>
@@ -120,9 +261,11 @@
             <a href="contact.html" class="service-btn-primary">Contactez-moi</a>
         </div>
     </section>
+    </main>
 
     <div data-include="partials/footer.html"></div>
 
+    <script src="assets/js/cookies.js" defer></script>
     <script src="assets/js/includes.js" defer></script>
     <script src="assets/js/main.js" defer></script>
 </body>

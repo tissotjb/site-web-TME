@@ -1,112 +1,5 @@
 /* Palette de couleurs : voir les variables CSS dans assets/css/main.css (:root) */
 
-/* ANCIENNE VERSION 
-
-footer ul {
-    list-style: none;
-}
-
-footer h4, footer h5 {
-    font-variant: small-caps;
-}
-
-.info-contact {
-    display: flex;
-    justify-content: space-around;
-    background-color: var(--color-tertiary);
-    color: var(--color-blanc);
-    border-radius: 15px 10px 0px 0px;
-}
-
-.info-contact .info {
-    display: flex;
-    flex-direction: row;
-}
-
-.zone-info, .info img {
-    margin: 20px 10px 20px 10px;
-}
-
-.zone-info p, .footer-container p{
-    font-size: 0.9rem;
-}
-
-.info-contact img {
-    height: 50px;
-    width: auto;
-    filter: invert(1);
-}
-
-.footer-container {
-    display: flex;
-    justify-content: space-around;
-    align-items: top;
-    background-color: var(--color-primary);
-    color: var(--color-blanc);
-}
-
-.footer-container div {
-    margin : 20px 10px 20px 10px;
-}
-
-.footer-container a , .footer-container p{
-    font-size: 0.8rem;
-}
-
-.footer-container a:hover {
-    color:var(--color-accent);
-    background-color: var(--color-tertiary);
-    border-radius: 10px;
-}
-
-.footer-container .logo img {
-    height: 125px;
-    margin-top: 20%;
-}
-
-.nav-links ul a {
-    display: flex;
-    align-items: center;
-    margin-top: 2%;
-    margin-left: 5px;
-    padding: 5px 10px 5px 10px;
-}
-
-.reseaux img {
-    height: 25px;
-    width: auto;
-    filter: invert(1);
-}
-
-.reseaux ul a {
-    display: flex;
-    align-items: center;
-    margin-top: 2%;
-    gap: 5px;
-    margin-left: 5px;
-    padding: 5px 10px 5px 10px;
-}
-
-.infos-diverses ul a{
-    display: flex;
-    align-items: center;
-    margin-top: 2%;
-    margin-left: 5px;
-    padding: 5px 10px 5px 10px;
-}
-
-.copyright {
-    color: var(--color-blanc);
-    background-color: var(--color-tertiary);
-    font-size: 0.7rem;
-    text-align: center;
-    padding: 5px 0 5px 0;
-}
-
-.mentions-legales {
-    color: var(--color-accent);
-}  */
-
 /* ===== SECTION CONTACT (Bandeau haut) ===== */
 .info-contact {
     display: flex;
@@ -124,8 +17,6 @@ footer h4, footer h5 {
     align-items: center;
     text-align: center;
     gap: 15px;
-    /* flex: 1 1 250px;
-    min-width: 250px; */
 }
 
 .info-contact img {
@@ -134,10 +25,15 @@ footer h4, footer h5 {
     filter: brightness(0) invert(1); /* Pour des icones blanches */
 }
 
-.info-contact h4 {
+.info-contact .info-titre {
     font-size: 1rem;
     font-weight: 600;
     margin-bottom: 3px;
+    opacity: 1;
+}
+
+.info-contact a:hover {
+    text-decoration: underline;
 }
 
 .info-contact p {
@@ -156,14 +52,14 @@ footer h4, footer h5 {
     text-align: left;
 }
 
-.footer-container h4 {
+.footer-container h2 {
     font-size: 1.1rem;
     color: var(--color-secondary);
     margin-bottom: 15px;
     position: relative;
 }
 
-.footer-container h4::after {
+.footer-container h2::after {
     content: "";
     display: block;
     width: 40px;
@@ -179,21 +75,23 @@ footer h4, footer h5 {
     margin: 0;
 }
 
-.footer-container ul a {
+.footer-container ul a,
+.footer-container ul button {
     color: var(--color-blanc);
     text-decoration: none;
     display: flex;
     align-items: center;
     gap: 8px;
     padding: 6px 0;
-    transition: all 0.3s ease;
+    text-align: left;
+    cursor: pointer;
+    transition: color 0.3s ease;
 }
 
-.footer-container ul a:hover {
+.footer-container ul a:hover,
+.footer-container ul button:hover {
     color: var(--color-secondary);
     text-decoration: underline;
-    transform: translateY(-2px);
-    transition: all 0.3s ease;
 }
 
 .footer-container .logo img {
@@ -215,7 +113,7 @@ footer h4, footer h5 {
 /* SECTION COPYRIGHT (bandeau bas) */
 .copyright {
     background-color: #0A0A0A;
-    color: #AAA;
+    color: #BBB;
     text-align: center;
     padding: 20px 10px;
     font-size: 0.9rem;
@@ -246,8 +144,16 @@ footer h4, footer h5 {
         grid-template-columns: 1fr;
     }
 
-    .footer-container .logo img {
-        margin: 0 auto;
+    .footer-container .logo img,
+    .footer-container h2::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .footer-container ul a,
+    .footer-container ul button {
+        justify-content: center;
+        width: 100%;
     }
 }
 
@@ -263,10 +169,6 @@ footer h4, footer h5 {
     .info img {
         width: 30px;
         height: auto;
-    }
-
-    .info h4 {
-        font-size: 0.9rem;
     }
 
     .info p {

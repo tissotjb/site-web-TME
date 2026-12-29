@@ -11,7 +11,6 @@ Accent chaud : #D9A441      - Survol des liens et boutons primaires
 
 /* Import depuis la racine */
 @import url('reset.css');
-@import url('transition.css');
 
 /* Import pour les styles partiels */
 @import url('partials/appelaction.css');
@@ -58,17 +57,110 @@ Accent chaud : #D9A441      - Survol des liens et boutons primaires
 
 /* Style généraux */
 
-body {
-    opacity: 0;
-    transition: opacity 0.8s ease-out;
-}
-
-body.loaded {
-    opacity: 1;
-}
-
 .titre-page {
     text-align: center;
     margin-bottom: 10px;
 }
 
+/* ===== BOUTONS (définition unique pour tout le site) =====
+   Fond clair : bouton bleu. Fond foncé : bouton blanc. Contrastes supérieurs à 4,5:1 */
+.btn-services,
+.btn-presentation,
+.btn-action,
+.btn-devis,
+.btn-hero,
+.btn-devis-hero,
+.btn-contact,
+.btn-plan,
+.btn-primary,
+.service-btn-primary {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 10px;
+    background: var(--color-primary);
+    color: var(--color-blanc);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-devis,
+.btn-hero,
+.btn-devis-hero,
+.btn-contact,
+.btn-plan,
+.btn-primary,
+.service-btn-primary,
+.about-action .btn-action {
+    background: var(--color-blanc);
+    color: var(--color-primary);
+}
+
+.btn-services:hover,
+.btn-presentation:hover,
+.btn-action:hover,
+.btn-devis:hover,
+.btn-hero:hover,
+.btn-devis-hero:hover,
+.btn-contact:hover,
+.btn-plan:hover,
+.btn-primary:hover,
+.service-btn-primary:hover,
+.about-action .btn-action:hover {
+    background: var(--color-accent);
+    color: var(--color-tertiary);
+}
+
+/* ===== CONTENU GOOGLE EN ATTENTE D'ACCORD (voir assets/js/cookies.js) ===== */
+.google-attente {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    height: 100%;
+    padding: 40px 20px;
+    background: #E9F0F7;
+    text-align: center;
+}
+
+.google-attente[hidden] {
+    display: none;
+}
+
+.google-attente p {
+    margin: 0;
+    text-align: center;
+}
+
+.google-attente a {
+    color: var(--color-primary);
+    text-decoration: underline;
+}
+
+/* ===== ANIMATIONS REDUITES (réglage du système de l'utilisateur) ===== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* Les logos clients s'affichent à l'arrêt, sans doublons */
+    .logo-defil .logo-track {
+        animation: none;
+        width: auto;
+        padding: 0 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .logo-track a[aria-hidden="true"] {
+        display: none;
+    }
+}

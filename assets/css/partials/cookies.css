@@ -5,7 +5,8 @@
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%);
-    background-color: var(--color-complementaire-1);
+    background-color: var(--color-primary-dark);
+    width: calc(100% - 40px);
     color: var(--color-blanc);
     padding: 15px 25px;
     border-radius: 12px;
@@ -15,12 +16,12 @@
     justify-content: space-between;
     gap: 15px;
     z-index: 10000;
-    max-width: 600px;
+    max-width: 760px;
     font-size: 0.9rem;
 }
 
 .cookie-banner a {
-    color: var(--color-complementaire-2);
+    color: var(--color-secondary);
     text-decoration: underline;
 }
 
@@ -29,31 +30,31 @@
     gap: 10px;
 }
 
-.btn-accept, .btn-reject {
-    border: none;
+/* Accepter et Refuser ont volontairement la même apparence */
+.btn-cookie {
     border-radius: 8px;
-    padding: 8px 14px;
+    padding: 10px 18px;
+    background-color: var(--color-blanc);
+    color: var(--color-tertiary);
     cursor: pointer;
     font-weight: 600;
 }
 
-.btn-accept:hover, .btn-reject:hover {
+.btn-cookie:hover {
     background-color: var(--color-accent);
-    color: var(--color-tertiary);
-}
-
-.btn-accept {
-    background-color: var(--color-complementaire-2);
-    color: var(--color-tertiary);
-}
-
-.btn-reject {
-    background-color: var(--color-primary);
-    color: var(--color-blanc);
 }
 
 .cookie-banner.hidden {
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+
+@media (max-width: 600px) {
+    .cookie-banner {
+        flex-direction: column;
+        bottom: 10px;
+        width: calc(100% - 20px);
+        padding: 15px;
+    }
 }

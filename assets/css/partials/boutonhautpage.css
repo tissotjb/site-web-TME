@@ -4,7 +4,7 @@
     position: fixed;
     bottom: 30px;
     right: 30px;
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    background: var(--color-primary);
     color: var(--color-blanc);
     border: none;
     border-radius:50% ;
@@ -13,7 +13,7 @@
     font-size: 1.5rem;
     cursor: pointer;
     opacity: 0;
-    pointer-events: none;
+    visibility: hidden;
     transition: all 0.3s ease;
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     z-index: 1000;
@@ -24,15 +24,14 @@
 }
 
 #scrollTopBtn:hover {
-    transform: translateY(-4px) scale(1.05);
-    background: linear-gradient(135deg, var(--color-secondary), var(--color-primary));
+    background: var(--color-primary-dark);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
 }
 
 /* Quand visible */
 #scrollTopBtn.show {
     opacity: 1;
-    pointer-events: auto;
+    visibility: visible;
 }
 
 @media (max-width:768px) {

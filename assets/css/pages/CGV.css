@@ -25,7 +25,7 @@
 
 .cgv-header .date-modif {
     font-size: 0.95rem;
-    color: #7A8A8F;
+    color: #5F6E73;
 }
 
 /* Articles */
@@ -85,8 +85,8 @@
 
 /* Liens */
 .cgv-article a {
-    color: var(--color-secondary);
-    text-decoration: none;
+    color: var(--color-primary);
+    text-decoration: underline;
     transition: color 0.2s;
 }
 
@@ -95,22 +95,10 @@
     text-decoration: underline;
 }
 
-/* Animation fluide (scroll reveal déjà présente sur ton site) */
-.scroll-reveal {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: all 0.8s ease-out;
-}
-
-.scroll-reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
 /* SOMMAIRE FLOTTANT */
 .toc {
     position: fixed;
-    top: 120px;
+    top: 135px;
     left: 2rem;
     z-index: 1000;
     background: rgba(255, 255, 255, 0.9);
@@ -140,7 +128,8 @@
 }
 
 .toc-content a:hover {
-    color: var(--color-secondary)
+    color: var(--color-primary);
+    text-decoration: underline;
 }
 
 .toc-content a.active {
@@ -166,7 +155,7 @@
 @media (max-width: 1024px){
     .toc {
         position: fixed;
-        top: 80px;
+        top: 115px;
         left: 10px;
         width: auto;
         padding: 0.5rem;

@@ -5,33 +5,20 @@
 ================================ */
 main.about-page {
     background-color: #F5F7FA;
+    padding: 40px 20px 1px;
     color: var(--color-primary);
     overflow-x: hidden;
 }
 
 /* --- Structure des sections --- */
 .about-page section {
-    margin: 100px auto;
-    padding: 80px 8%;
+    margin: 60px auto;
+    padding: 60px 8%;
     max-width: 1200px;
     background: #ffffff;
     border-radius: 20px;
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
     transition: transform 0.4s ease, box-shadow 0.4s ease, opacity 0.6s ease;
-    opacity: 0;
-    transform: translateY(50px);
-}
-
-/* --- Apparition fluide --- */
-.about-page section.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* --- Effet hover subtil sur desktop --- */
-.about-page section:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.08);
 }
 
 /* --- Titres --- */
@@ -59,13 +46,13 @@ main.about-page {
     font-size: 1.05rem;
     color: #333;
     margin-bottom: 20px;
-    text-align: justify;
 }
 
 /* ==========================
    SECTION CHIFFRES CLÉS
 ========================== */
-.about-chiffres {
+.about-chiffres,
+.about-page .about-chiffres {
     background: linear-gradient(135deg, #EAF3FB, #FFFFFF);
     text-align: center;
 }
@@ -74,7 +61,7 @@ main.about-page {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 40px;
+    gap: 30px;
     margin-top: 40px;
 }
 
@@ -82,8 +69,8 @@ main.about-page {
     background-color: #fff;
     border-radius: 20px;
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    padding: 40px 30px;
-    width: 240px;
+    padding: 40px 20px;
+    width: 215px;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -92,13 +79,16 @@ main.about-page {
     box-shadow: 0 12px 25px rgba(0,0,0,0.1);
 }
 
-.about-chiffres .chiffre-item h3 {
-    font-size: 2.5rem;
+.about-chiffres .chiffre-item .chiffre {
+    font-size: 2.2rem;
+    font-weight: 800;
+    line-height: 1.3;
     color: var(--color-primary);
     margin-bottom: 10px;
+    white-space: nowrap;
 }
 
-.about-chiffres .chiffre-item p {
+.about-chiffres .chiffre-item p:not(.chiffre) {
     font-size: 1rem;
     color: #555;
     text-align: center;
@@ -107,13 +97,8 @@ main.about-page {
 /* ==========================
    SECTION CONTACT / MAP
 ========================== */
-.about-contact {
-    background: linear-gradient(135deg, var(--color-secondary), var(--color-complementaire-2));
-    color: #fff;
-}
-
-.about-contact h2::after {
-    background: #fff;
+.about-page .about-contact {
+    background: linear-gradient(135deg, #CFE2F1, var(--color-complementaire-2));
 }
 
 .contact-container {
@@ -122,6 +107,10 @@ main.about-page {
     align-items: center;
     justify-content: space-between;
     gap: 40px;
+}
+
+.contact-container .info a {
+    text-decoration: underline;
 }
 
 .contact-container .info {
@@ -175,22 +164,20 @@ main.about-page {
     box-shadow: 0 5px 15px rgba(0,0,0,0.08);
 }
 
-.about-card p {
-    color: var(--color-blanc);
+.about-page .about-card p {
+    color: inherit;
     text-align: center;
 }
 
 .about-card:hover {
-    background: linear-gradient(135deg, var(--color-secondary), var(--color-accent));
+    background: var(--color-accent);
     color: var(--color-tertiary);
-    transform: translateY(-6px);
-    box-shadow: 0 10px 25px rgba(217, 164, 65, 0.3);
 }
 
 /* ==========================
    SECTION APPEL À L'ACTION
 ========================== */
-.about-action {
+.about-page .about-action {
     background: linear-gradient(135deg, var(--color-primary), #1F3B53);
     color: #fff;
     text-align: center;
@@ -198,50 +185,60 @@ main.about-page {
     padding: var(--space-lg) 8%;
 }
 
-.about-action h2 {
+.about-page .about-action h2 {
+    color: var(--color-blanc);
     font-size: 2rem;
     margin-bottom: 20px;
 }
 
-.about-action p {
+.about-page .about-action p {
     margin-bottom: 30px;
-    color: var(--color-tertiary);
+    color: var(--color-blanc);
+    text-align: center;
 }
 
-/* .btn-action est défini une seule fois, dans assets/css/pages/confidentialite.css (classe partagée avec about.html) */
 
 /* ==========================
    RESPONSIVE DESIGN
 ========================== */
 @media (max-width: 992px) {
     .about-page section {
-        margin: 70px auto;
+        margin: 50px auto;
         padding: 60px 6%;
     }
 
     .contact-container {
         flex-direction: column;
     }
+
+    .contact-container .map {
+        flex: none;
+        width: 100%;
+    }
 }
 
 @media (max-width: 600px) {
     .about-page section {
-        margin: 60px auto;
-        padding: 50px 6%;
+        margin: 40px auto;
+        padding: 40px 6%;
+    }
+
+    .about-chiffres .chiffres-container {
+        gap: 15px;
     }
 
     .about-chiffres .chiffre-item {
-        width: 40%;
-        height: 50%;
+        width: calc(50% - 8px);
+        padding: 25px 8px;
     }
 
-    .about-chiffres .chiffre-item h3{
-        font-size: 1.4rem;
+    .about-chiffres .chiffre-item .chiffre {
+        font-size: 1.5rem;
     }
 
-    .about-chiffres .chiffre-item p {
-        font-size: 1.2rem;
-        text-align: center;
+    .about-chiffres .chiffre-item p:not(.chiffre) {
+        font-size: 0.95rem;
+        margin-bottom: 0;
     }
 
     .contact-container {
@@ -252,11 +249,4 @@ main.about-page {
         text-align: center;
     }
 
-    .about-card p {
-        display: none;
-    }
-
-    .about-action {
-        padding: 80px 6%;
-    }
 }

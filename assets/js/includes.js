@@ -1,101 +1,96 @@
 // /assets/js/includes.js
 
-//Fonction pour charger un fragment HTML (header, footer, etc.)
+// Charge un fragment HTML (header, footer, etc.)
+async function chargerFragment(fichier) {
+    const reponse = await fetch(fichier);
+    if (!reponse.ok) throw new Error(fichier + " : " + reponse.status);
+    return reponse.text();
+}
+
+// ===== MENU BURGER ET LIEN ACTIF =====
+function initialiserMenu(conteneur) {
+    const burger = conteneur.querySelector("#burger");
+    const navLinks = conteneur.querySelector("#nav-links");
+    if (!burger || !navLinks) return;
+
+    const basculer = ouvert => {
+        navLinks.classList.toggle("show", ouvert);
+        burger.classList.toggle("active", ouvert);
+        burger.setAttribute("aria-expanded", String(ouvert));
+        burger.setAttribute("aria-label", ouvert ? "Fermer le menu" : "Ouvrir le menu");
+    };
+    burger.addEventListener("click", () => basculer(!navLinks.classList.contains("show")));
+    document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && navLinks.classList.contains("show")) {
+            basculer(false);
+            burger.focus();
+        }
+    });
+
+    // L'adresse peut se terminer par "services.html" ou par "services"
+    const page = (window.location.pathname.split("/").pop() || "index").replace(".html", "");
+    navLinks.querySelectorAll("a").forEach(lien => {
+        const cible = lien.getAttribute("href").replace("./", "index").replace(".html", "");
+        if (cible === page) lien.setAttribute("aria-current", "page");
+    });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-include]").forEach(el => {
-        const file = el.getAttribute("data-include");
-        fetch(file)
-            .then(res => res.text())
-            .then(data => {
-                el.innerHTML = data;
-
-                // ===== CODE MENU BURGER =====
-                const burger = el.querySelector("#burger");
-                const navLinks = el.querySelector("#nav-links");
-
-                if (burger && navLinks) {
-                    burger.setAttribute("aria-expanded", "false");
-                    burger.addEventListener("click", () => {
-                        const isOpen = navLinks.classList.toggle("show");
-                        burger.classList.toggle("active");
-                        burger.setAttribute("aria-expanded", isOpen ? "true" : "false");
-                    });
-                }
-
-                // ===== LIEN DE NAVIGATION ACTIF =====
-                const currentPage = window.location.pathname.split("/").pop() || "index.html";
-                el.querySelectorAll("#nav-links a").forEach(link => {
-                    const linkPage = link.getAttribute("href");
-                    if (linkPage === currentPage) {
-                        link.setAttribute("aria-current", "page");
-                    }
-                });
-
-                // ===== HEADER SCROLL
-                const header = document.querySelector('header');
-                if (header) {
-                    window.addEventListener("scroll", () => {
-                        if (window.scrollY > 50) {
-                            header.classList.add("scrolled");
-                        } else {
-                            header.classList.remove("scrolled");
-                        }
-                    });
-                }
+        const fichier = el.getAttribute("data-include");
+        chargerFragment(fichier)
+            .then(html => {
+                el.innerHTML = html;
+                initialiserMenu(el);
+                const annee = el.querySelector("#annee");
+                if (annee) annee.textContent = new Date().getFullYear();
+                majDefilement();
             })
-            .catch(err => console.error("Erreur chargement :", file, err));
-    })
-})
+            .catch(err => console.error("Erreur chargement :", err));
+    });
 
-//Fonction pour charger le loader commun à toutes les pages
-async function includeLoader() {
-    const response = await fetch("partials/loader.html");
-    const html = await response.text();
-    document.body.insertAdjacentHTML("afterbegin", html);
-}
-includeLoader();
-
-//Fonction pour masquer le loader
-function hideLoader() {
-    const loader = document.getElementById("loader");
-    const logo = document.querySelector(".loader-logo");
-
-    // Appliquer le zoom-out avant de masquer
-    if (logo) {
-        logo.style.animation = "logoZoomOut 0.8s ease forwards";
-    }
-
-    if(loader && !loader.classList.contains("hidden")) {
-        loader.classList.add("hidden");
-    }
-}
-
-// Dès que le DOM est prêt (HTML chargé)
-document.addEventListener("DOMContentLoaded", () => {
-    // Petit délai minimal pour garder l'animation de sortie fluide, sans attente artificielle
-    setTimeout(hideLoader, 300);
-})
-
-//Sécurité : si certaines ressources traînent trop
-// on masque le loader au bout de 3 secondes
-setTimeout(hideLoader, 3000);
-
-// Fonction pour charger la bannière des cookies
-//async function includeCookieBanner() {
-//    const response = await fetch("partials/cookies-banner.html");
-//    const html = await response.text();
-//    document.body.insertAdjacentHTML("beforeend", html);
-//}
-//includeCookieBanner()
-
-// Barre de progression de lecture
-window.addEventListener("scroll", () => {
-    const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
-    const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scrollPercent = (scrollTop / scrollHeight) * 100;
-    const progressBar = document.getElementById("scroll-progress");
-
-    if (progressBar) {
-        progressBar.style.height = scrollPercent + "%";
-    }
+    // Bannière des cookies
+    chargerFragment("partials/cookies-banner.html")
+        .then(html => {
+            document.body.insertAdjacentHTML("beforeend", html);
+            initialiserBanniereCookies();
+        })
+        .catch(err => console.error("Erreur chargement :", err));
 });
+
+// ===== ECRAN DE CHARGEMENT =====
+// La classe "chargement" est posée dans le <head> à la première page de la visite.
+// Le fond est affiché par loader.css, le logo est ajouté ici s'il arrive à temps.
+const racine = document.documentElement;
+
+if (racine.classList.contains("chargement")) {
+    chargerFragment("partials/loader.html")
+        .then(html => {
+            if (racine.classList.contains("chargement") && !racine.classList.contains("fin")) {
+                document.body.insertAdjacentHTML("afterbegin", html);
+            }
+        })
+        .catch(err => console.error("Erreur chargement :", err));
+
+    document.addEventListener("DOMContentLoaded", () => {
+        setTimeout(() => {
+            racine.classList.add("fin");
+            setTimeout(() => {
+                racine.classList.remove("chargement", "fin");
+                const loader = document.getElementById("loader");
+                if (loader) loader.remove();
+            }, 500);
+        }, 400);
+    });
+}
+
+// ===== DEFILEMENT : hauteur du header et barre de progression =====
+function majDefilement() {
+    const header = document.querySelector("[data-include='partials/header.html'] header");
+    if (header) header.classList.toggle("scrolled", window.scrollY > 50);
+
+    const barre = document.getElementById("scroll-progress");
+    const hauteur = racine.scrollHeight - racine.clientHeight;
+    if (barre) barre.style.height = (hauteur > 0 ? (window.scrollY / hauteur) * 100 : 0) + "%";
+}
+window.addEventListener("scroll", majDefilement, { passive: true });
