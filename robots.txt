@@ -1,7 +1,5 @@
+# Ne pas bloquer /partials/ ni /data/ : Google en a besoin pour afficher le menu et les projets
 User-agent: *
-Disallow: /forms/
-Disallow: /scripts/
-Disallow: /partials/
 Allow: /
 
 Sitemap: https://tissot-tme.fr/sitemap.xml
