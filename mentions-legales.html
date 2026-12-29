@@ -31,6 +31,7 @@
             if (!sessionStorage.getItem("tmeVisite")) {
                 sessionStorage.setItem("tmeVisite", "1");
                 document.documentElement.classList.add("chargement");
+                setTimeout(() => document.documentElement.classList.remove("chargement"), 3500); // sécurité
             }
         } catch (e) {}
     </script>

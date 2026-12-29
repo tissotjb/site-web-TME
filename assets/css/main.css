@@ -37,6 +37,9 @@ Accent chaud : #D9A441      - Survol des liens et boutons primaires
 @import url('pages/portfolio.css');
 @import url('pages/services.css');
 
+/* Effets de mouvement : en dernier, pour compléter les styles ci-dessus */
+@import url('partials/animations.css');
+
 /* Variables CSS de la charte graphique, utilisées dans tous les fichiers du dossier assets/css */
 :root {
     --color-primary: #2E4A66;
@@ -47,6 +50,7 @@ Accent chaud : #D9A441      - Survol des liens et boutons primaires
     --color-complementaire-2: #C2D5BE;
     --color-blanc: #F5F5F5;
     --color-accent: #D9A441;
+    --color-bouton: #47729A;      /* fin du dégradé des boutons bleus */
 
     /* Échelle d'espacement vertical entre sections */
     --space-sm: 40px;
@@ -63,7 +67,8 @@ Accent chaud : #D9A441      - Survol des liens et boutons primaires
 }
 
 /* ===== BOUTONS (définition unique pour tout le site) =====
-   Fond clair : bouton bleu. Fond foncé : bouton blanc. Contrastes supérieurs à 4,5:1 */
+   Fond clair : dégradé bleu. Fond foncé : dégradé blanc. Au survol, un calque doré
+   apparaît et le bouton se soulève. Contrastes du texte supérieurs à 4,5:1 */
 .btn-services,
 .btn-presentation,
 .btn-action,
@@ -77,13 +82,29 @@ Accent chaud : #D9A441      - Survol des liens et boutons primaires
     display: inline-block;
     padding: 12px 28px;
     border-radius: 10px;
-    background: var(--color-primary);
-    color: var(--color-blanc);
     font-weight: 600;
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-services,
+.btn-presentation,
+.btn-action,
+.btn-devis,
+.btn-hero,
+.btn-devis-hero,
+.btn-contact,
+.btn-plan,
+.btn-primary,
+.service-btn-primary,
+.contact-direct a {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-bouton));
+    color: var(--color-blanc);
+    box-shadow: 0 4px 12px rgba(0, 34, 68, 0.2);
+    transition: color 0.3s ease, translate 0.3s ease, box-shadow 0.3s ease;
 }
 
 .btn-devis,
@@ -94,23 +115,101 @@ Accent chaud : #D9A441      - Survol des liens et boutons primaires
 .btn-primary,
 .service-btn-primary,
 .about-action .btn-action {
-    background: var(--color-blanc);
+    background: linear-gradient(135deg, #FFFFFF, #CFE2F1);
     color: var(--color-primary);
 }
 
+/* Calque doré, placé derrière le texte */
+.btn-services::before,
+.btn-presentation::before,
+.btn-action::before,
+.btn-devis::before,
+.btn-hero::before,
+.btn-devis-hero::before,
+.btn-contact::before,
+.btn-plan::before,
+.btn-primary::before,
+.service-btn-primary::before,
+.contact-direct a::before,
+.about-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(135deg, #E8BE6A, var(--color-accent));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.btn-services:hover::before,
+.btn-services:focus-visible::before,
+.btn-presentation:hover::before,
+.btn-presentation:focus-visible::before,
+.btn-action:hover::before,
+.btn-action:focus-visible::before,
+.btn-devis:hover::before,
+.btn-devis:focus-visible::before,
+.btn-hero:hover::before,
+.btn-hero:focus-visible::before,
+.btn-devis-hero:hover::before,
+.btn-devis-hero:focus-visible::before,
+.btn-contact:hover::before,
+.btn-contact:focus-visible::before,
+.btn-plan:hover::before,
+.btn-plan:focus-visible::before,
+.btn-primary:hover::before,
+.btn-primary:focus-visible::before,
+.service-btn-primary:hover::before,
+.service-btn-primary:focus-visible::before,
+.contact-direct a:hover::before,
+.contact-direct a:focus-visible::before,
+.about-card:hover::before,
+.about-card:focus-visible::before {
+    opacity: 1;
+}
+
 .btn-services:hover,
+.btn-services:focus-visible,
 .btn-presentation:hover,
+.btn-presentation:focus-visible,
 .btn-action:hover,
+.btn-action:focus-visible,
 .btn-devis:hover,
+.btn-devis:focus-visible,
 .btn-hero:hover,
+.btn-hero:focus-visible,
 .btn-devis-hero:hover,
+.btn-devis-hero:focus-visible,
 .btn-contact:hover,
+.btn-contact:focus-visible,
 .btn-plan:hover,
+.btn-plan:focus-visible,
 .btn-primary:hover,
+.btn-primary:focus-visible,
 .service-btn-primary:hover,
-.about-action .btn-action:hover {
-    background: var(--color-accent);
+.service-btn-primary:focus-visible,
+.contact-direct a:hover,
+.contact-direct a:focus-visible,
+.about-action .btn-action:hover,
+.about-action .btn-action:focus-visible {
     color: var(--color-tertiary);
+    translate: 0 -3px;
+    box-shadow: 0 10px 22px rgba(217, 164, 65, 0.45);
+}
+
+.btn-services:active,
+.btn-presentation:active,
+.btn-action:active,
+.btn-devis:active,
+.btn-hero:active,
+.btn-devis-hero:active,
+.btn-contact:active,
+.btn-plan:active,
+.btn-primary:active,
+.service-btn-primary:active,
+.contact-direct a:active {
+    translate: 0 0;
 }
 
 /* ===== CONTENU GOOGLE EN ATTENTE D'ACCORD (voir assets/js/cookies.js) ===== */
@@ -138,29 +237,4 @@ Accent chaud : #D9A441      - Survol des liens et boutons primaires
 .google-attente a {
     color: var(--color-primary);
     text-decoration: underline;
-}
-
-/* ===== ANIMATIONS REDUITES (réglage du système de l'utilisateur) ===== */
-@media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
-
-    /* Les logos clients s'affichent à l'arrêt, sans doublons */
-    .logo-defil .logo-track {
-        animation: none;
-        width: auto;
-        padding: 0 20px;
-        flex-wrap: wrap;
-        justify-content: center;
-    }
-
-    .logo-track a[aria-hidden="true"] {
-        display: none;
-    }
 }

@@ -1,0 +1,129 @@
+/* ===== animations.css =====
+   Tous les effets de mouvement du site, sauf boutons (main.css), menu (header.css) et accueil (herobanner.css).
+   Les classes "cascade", "trait" et "visible" sont posées par assets/js/main.js */
+
+/* ===== APPARITION EN CASCADE =====
+   --delai est calculé selon la place de la carte dans sa ligne.
+   Le survol utilise "translate" et non "transform" : il n'est pas ralenti par ce délai. */
+.cascade {
+    opacity: 0;
+    transform: translateY(40px);
+    transition:
+        opacity 0.7s ease var(--delai, 0s),
+        transform 0.7s ease var(--delai, 0s),
+        translate 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.cascade.visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* ===== TRAIT SOUS LES TITRES ===== */
+.trait::after {
+    scale: 0 1;
+    transition: scale 0.8s ease 0.3s;
+}
+
+.trait.visible::after {
+    scale: 1 1;
+}
+
+.presentation-text .trait::after,
+.legal-section .trait::after {
+    transform-origin: left;
+}
+
+/* ===== CARTES EN RELIEF ===== */
+.service-card {
+    transition: translate 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (hover: hover) {
+    .service-item:hover,
+    .service-card:hover,
+    .project:hover,
+    .portfolio-card:hover,
+    .chiffre-item:hover,
+    .about-card:hover {
+        translate: 0 -6px;
+        box-shadow: 0 16px 32px rgba(0, 34, 68, 0.28);
+    }
+}
+
+/* ===== MOTIF DE PLAN TECHNIQUE =====
+   Petits carreaux de 24px, traits plus marqués tous les 120px */
+:root {
+    --plan:
+        linear-gradient(rgba(46, 74, 102, 0.09) 1px, transparent 1px) 0 0 / 120px 120px,
+        linear-gradient(90deg, rgba(46, 74, 102, 0.09) 1px, transparent 1px) 0 0 / 120px 120px,
+        linear-gradient(rgba(46, 74, 102, 0.05) 1px, transparent 1px) 0 0 / 24px 24px,
+        linear-gradient(90deg, rgba(46, 74, 102, 0.05) 1px, transparent 1px) 0 0 / 24px 24px;
+}
+
+main > .presentation {
+    background: var(--plan), #F9F9F9;
+}
+
+main > .about-chiffres {
+    background: var(--plan), linear-gradient(135deg, #EAF3FB, #FFFFFF);
+}
+
+main > .services-detail {
+    background: var(--plan), var(--color-blanc);
+}
+
+/* Références et Contact : le motif s'efface vers le bas de la page */
+body:has(.portfolio-page),
+body:has(.contact-page) {
+    background: linear-gradient(transparent, #FFF 750px), var(--plan), #FFF;
+}
+
+/* ===== TRANSITION ENTRE LES PAGES =====
+   Fondu géré par le navigateur ; sans effet s'il ne le prend pas en charge */
+@view-transition {
+    navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 0.25s;
+}
+
+/* ===== ANIMATIONS REDUITES (réglage du système de l'utilisateur) =====
+   Les effets légers sont conservés, les mouvements amples ou continus s'arrêtent */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .hero-banner::before {
+        animation: none;
+    }
+
+    .cascade,
+    .js .scroll-reveal,
+    .js .scroll-left {
+        transform: translateY(15px);
+    }
+
+    .cascade.visible,
+    .js .scroll-reveal.visible,
+    .js .scroll-left.visible {
+        transform: none;
+    }
+
+    /* Les logos clients s'affichent à l'arrêt, sans doublons */
+    .logo-defil .logo-track {
+        animation: none;
+        width: auto;
+        padding: 0 20px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .logo-track a[aria-hidden="true"] {
+        display: none;
+    }
+}

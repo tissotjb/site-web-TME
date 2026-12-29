@@ -71,12 +71,6 @@ main.about-page {
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
     padding: 40px 20px;
     width: 215px;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.about-chiffres .chiffre-item:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 12px 25px rgba(0,0,0,0.1);
 }
 
 .about-chiffres .chiffre-item .chiffre {
@@ -86,6 +80,7 @@ main.about-page {
     color: var(--color-primary);
     margin-bottom: 10px;
     white-space: nowrap;
+    font-variant-numeric: tabular-nums; /* largeur stable pendant le compteur */
 }
 
 .about-chiffres .chiffre-item p:not(.chiffre) {
@@ -160,7 +155,8 @@ main.about-page {
     border-radius: 20px;
     padding: 30px 25px;
     width: 300px;
-    transition: all 0.3s ease;
+    position: relative;
+    isolation: isolate;
     box-shadow: 0 5px 15px rgba(0,0,0,0.08);
 }
 
@@ -169,8 +165,8 @@ main.about-page {
     text-align: center;
 }
 
-.about-card:hover {
-    background: var(--color-accent);
+.about-card:hover,
+.about-card:focus-visible {
     color: var(--color-tertiary);
 }
 

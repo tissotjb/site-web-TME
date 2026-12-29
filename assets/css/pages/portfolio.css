@@ -49,6 +49,7 @@
   overflow: hidden;
   border-radius: 12px;
   height: 260px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
   cursor: pointer;
 }
 
@@ -196,19 +197,6 @@ html:has(.modal[open]) {
   }
 }
 
-/* --- Apparition fluide --- */
-.portfolio-card {
-  opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-}
-
-/* Classe appliquée au moment où la carte devient visible */
-.portfolio-card.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* ===== CSS POUR REFERENCES SUR INDEX.HTML ===== */
 /* ====== Section Portfolio ====== */
 .portfolio {
@@ -248,11 +236,6 @@ html:has(.modal[open]) {
   border-radius: 15px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
   background: #fff;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.project:hover {
-  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
 }
 
 /* ====== Image du projet ====== */

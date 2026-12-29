@@ -38,13 +38,25 @@ function initialiserMenu(conteneur) {
 document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll("[data-include]").forEach(el => {
         const fichier = el.getAttribute("data-include");
+        const afficher = html => {
+            el.innerHTML = html;
+            initialiserMenu(el);
+            const annee = el.querySelector("#annee");
+            if (annee) annee.textContent = new Date().getFullYear();
+            majDefilement();
+        };
+
+        // Fragment déjà vu pendant la visite : affiché tout de suite, sans clignotement
+        // entre les pages, puis comparé à la version en ligne
+        let memoire = null;
+        try { memoire = sessionStorage.getItem(fichier); } catch (e) { /* stockage indisponible */ }
+        if (memoire) afficher(memoire);
+
         chargerFragment(fichier)
             .then(html => {
-                el.innerHTML = html;
-                initialiserMenu(el);
-                const annee = el.querySelector("#annee");
-                if (annee) annee.textContent = new Date().getFullYear();
-                majDefilement();
+                if (html === memoire) return;
+                afficher(html);
+                try { sessionStorage.setItem(fichier, html); } catch (e) { /* stockage indisponible */ }
             })
             .catch(err => console.error("Erreur chargement :", err));
     });

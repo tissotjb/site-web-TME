@@ -29,16 +29,6 @@ document.addEventListener("DOMContentLoaded", () => {
             return response.json();
         })
         .then(data => {
-            // Apparition fluide
-            const observer = new IntersectionObserver(entries => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("visible");
-                        observer.unobserve(entry.target);
-                    }
-                });
-            }, { threshold: 0.2 });
-
             data.forEach(projet => {
                 const card = document.createElement("article");
                 card.classList.add("portfolio-card");
@@ -53,7 +43,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 `;
                 card.querySelector("button").addEventListener("click", () => openModal(projet));
                 document.getElementById(projet.categorie).appendChild(card);
-                observer.observe(card);
+            });
+
+            // Apparition en cascade (fonction définie dans main.js)
+            document.querySelectorAll(".portfolio-grid").forEach(grid => {
+                animerCascade(grid.querySelectorAll(".portfolio-card"));
             });
         })
         .catch(error => {
