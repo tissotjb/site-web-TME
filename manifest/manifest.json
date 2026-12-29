@@ -1,14 +1,21 @@
 {
     "name": "TME - Tissot Métrés & Economie",
     "short_name": "TME",
-    "start_url":"/index.html",
-    "display":"standalone",
-    "background_color": "#2F4F6F",
-    "theme_color": "#2F4F6F",
+    "lang": "fr",
+    "start_url": "/",
+    "scope": "/",
+    "display": "browser",
+    "background_color": "#2E4A66",
+    "theme_color": "#2E4A66",
     "icons": [
         {
-            "src":"/assets/medias/logo/Logo.png",
-            "sizes":"512x512",
+            "src": "/assets/medias/logo/icone-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/assets/medias/logo/icone-256.png",
+            "sizes": "256x256",
             "type": "image/png"
         }
     ]

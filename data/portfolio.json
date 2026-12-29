@@ -1,8 +1,8 @@
 [
     {
         "titre": "Construction d'une résidence sénior",
-        "description": "Métrés Gros Oeuvre",
-        "image": "assets/medias/portfolio/JardinsDeGratentour.png",
+        "description": "Métrés Gros œuvre",
+        "image": "assets/medias/portfolio/JardinsDeGratentour.webp",
         "adresse": "38 bis Rue Flavien et Geneviève Pascal - 31150 GRATENTOUR",
         "surface": "Surface SHOB : 875 m²",
         "categorie": "metres-seuls"
@@ -10,8 +10,8 @@
 
     {
         "titre": "Création d'un bassin et réhabilitation",
-        "description": "Métrés Gros Oeuvre / VRD / Curage démolition",
-        "image": "assets/medias/portfolio/BassinT&G.png",
+        "description": "Métrés Gros œuvre / VRD / Curage démolition",
+        "image": "assets/medias/portfolio/BassinTG.webp",
         "adresse": "Base de plein air et de loisir du Tarn et de la Garonne de Saint Nicolas de la Grave",
         "surface": "Surface SHOB : 680 m²",
         "categorie": "metres-seuls"
@@ -20,7 +20,7 @@
     {
         "titre": "Extension BOEHRINGER INGELHEIM",
         "description": "Métrés TCE (11 lots) hors CET",
-        "image": "assets/medias/portfolio/Boehringer.png",
+        "image": "assets/medias/portfolio/Boehringer.webp",
         "adresse": "4 Chemin du Calquet - 31000 TOULOUSE",
         "surface": "Surface SHOB : 2 058 m²",
         "categorie": "metres-seuls"
@@ -28,8 +28,8 @@
 
     {
         "titre": "Extension Casino Barrière",
-        "description": "Métrés Gros Oeuvre",
-        "image": "assets/medias/portfolio/ExtCasinoBarriere.png",
+        "description": "Métrés Gros œuvre",
+        "image": "assets/medias/portfolio/ExtCasinoBarriere.webp",
         "adresse": "18 chemin de la Loge - 31400 TOULOUSE",
         "surface": "Surface SHOB : 3 200 m²",
         "categorie": "metres-seuls"
@@ -37,7 +37,7 @@
 
     {
         "titre": "Bassières de Bas",
-        "description": "Métrés Gros Oeuvre",
+        "description": "Métrés Gros œuvre",
         "image": "assets/medias/portfolio/BassieresDeBas.webp",
         "adresse": "Route de Montadet - 32220 LOMBEZ",
         "surface": "Surface SHOB : 3 460 m²",
@@ -46,7 +46,7 @@
 
     {
         "titre": "Les Aigrettes",
-        "description": "Métrés Gros Oeuvre",
+        "description": "Métrés Gros œuvre",
         "image": "assets/medias/portfolio/LesAigrettes.webp",
         "adresse": "Lotissement Les Aigrettes - 82 120 - SAINT NICOLAS DE LA GRAVE",
         "surface": "Surface SHOB : 1 200 m²",
@@ -55,7 +55,7 @@
 
     {
         "titre": "Gendarmeries Tarn & Garonne",
-        "description": "Métrés Gros Oeuvre et VRD",
+        "description": "Métrés Gros œuvre et VRD",
         "image": "assets/medias/portfolio/GendarmeriesTG.webp",
         "adresse": "7 Gendarmeries - TARN & GARONNE",
         "surface": "Surface SHOB et Voiries: 3 800 m²",
@@ -64,7 +64,7 @@
 
     {
         "titre": "Résidence Les Sarments - LOFTWOOD",
-        "description": "Métrés Gros Oeuvre",
+        "description": "Métrés Gros œuvre",
         "image": "assets/medias/portfolio/LesSarments.webp",
         "adresse": "39 rue de la voie Romaine - 31150 GAGNAC-SUR-GARONNE",
         "surface": "Surface SHOB : 10 740 m²",
@@ -73,7 +73,7 @@
     
     {
         "titre": "Laboratoire De Sangosse",
-        "description": "Métrés Gros Oeuvre",
+        "description": "Métrés Gros œuvre",
         "image": "assets/medias/portfolio/DeSangosseDeyme.webp",
         "adresse": "Chemin des Monges - 31450 DEYME",
         "surface": "Surface SHOB : 2 750 m²",
@@ -82,7 +82,7 @@
 
     {
         "titre": "Extension Collège Azaña",
-        "description": "Métrés Gros Oeuvre",
+        "description": "Métrés Gros œuvre",
         "image": "assets/medias/portfolio/AnazaMontauban.webp",
         "adresse": "Avenue de Falguières - 82000 MONTAUBAN",
         "surface": "Surface SHOB : 650 m²",
@@ -91,7 +91,7 @@
 
     {
         "titre": "Création d'un bâtiment ESSOR",
-        "description": "Métrés Gros Oeuvre",
+        "description": "Métrés Gros œuvre",
         "image": "assets/medias/portfolio/EssorGimont.webp",
         "adresse": "ZAE Lafourcade Nord - 32200 GIMONT",
         "surface": "Surface SHOB : 560 m²",
@@ -100,7 +100,7 @@
 
     {
         "titre": "Extension Fédération Française du Bâtiment",
-        "description": "Métrés Gros Oeuvre",
+        "description": "Métrés Gros œuvre",
         "image": "assets/medias/portfolio/FBTPMontauban.webp",
         "adresse": "82 Avenue du Portugal - 82000 MONTAUBAN",
         "surface": "Surface SHOB : 1 170 m²",
@@ -109,7 +109,7 @@
 
     {
         "titre": "Réhabilitation pour GRAND FRAIS",
-        "description": "Métrés Gros Oeuvre - Dallage & Curage - Démolitions",
+        "description": "Métrés Gros œuvre - Dallage & Curage - Démolitions",
         "image": "assets/medias/portfolio/GrandFraisMarmande.webp",
         "adresse": "18 Avenue Hubert Ruffe - 47200 MARMANDE",
         "surface": "Surface SHOB : 2 000 m²",
@@ -117,8 +117,8 @@
     },
     
     {
-        "titre": "POLE D'ECHANGE MULTIMODAL DE LABEGE - Tisséo Ingéniérie",
-        "description": "Métrés Gros Oeuvre - Charpente métallique - Façade - Serrurerie lourde",
+        "titre": "POLE D'ECHANGE MULTIMODAL DE LABEGE - Tisséo Ingénierie",
+        "description": "Métrés Gros œuvre - Charpente métallique - Façade - Serrurerie lourde",
         "image": "assets/medias/portfolio/PEMLabege.webp",
         "adresse": "Rue du Chêne Vert - 31670 LABEGE",
         "surface": "Surface SHOB : 30 000 m²",
@@ -127,7 +127,7 @@
 
     {
         "titre": "RESIDENCE BOILLOT - Demathieu Bard Immobilier",
-        "description": "Métrés Gros Oeuvre",
+        "description": "Métrés Gros œuvre",
         "image": "assets/medias/portfolio/AgenBoillot.webp",
         "adresse": "Rue André Boillot - 47000 AGEN",
         "surface": "Surface SHOB : 4 290 m²",
@@ -136,7 +136,7 @@
 
     {
         "titre": "VERDUN-SUR-GARONNE - Mésolia",
-        "description": "Métrés Gros Oeuvre",
+        "description": "Métrés Gros œuvre",
         "image": "assets/medias/portfolio/VerdunSurGaronne.webp",
         "adresse": "1 rue Clément Isaure - 82600 VERDUN SUR GARONNE",
         "surface": "Surface SHOB : 3 200 m²",
@@ -145,7 +145,7 @@
 
     {
         "titre": "Labastide St-Pierre - ALTEAL",
-        "description": "Métrés Gros Oeuvre",
+        "description": "Métrés Gros œuvre",
         "image": "assets/medias/portfolio/LabastideStPierreAlteal.webp",
         "adresse": "Rue Olympe de Gouges - 82370 LABASTIDE ST-PIERRE",
         "surface": "Surface SHOB : 1 550 m²",
@@ -154,7 +154,7 @@
 
     {
         "titre": "Résidence LALOUBERE",
-        "description": "Métrés Gros-Oeuvre",
+        "description": "Métrés Gros œuvre",
         "image": "assets/medias/portfolio/Laloubere.webp",
         "adresse": "Rue de l'Allée - 65310 LALOUBERE",
         "surface": "Surface SHOB : 3 500 m²",
@@ -163,8 +163,8 @@
 
     {
         "titre": "CITROEN - Promologis",
-        "description": "Métrés & chiffrage Gros-Oeuvre",
-        "image": "assets/medias/portfolio/Citroen - Promologis.webp",
+        "description": "Métrés & chiffrage Gros œuvre",
+        "image": "assets/medias/portfolio/Citroen-Promologis.webp",
         "adresse": "142 Avenue des Etats Unis - TOULOUSE",
         "surface": "Surface SHOB : 6 500 m²",
         "categorie": "metres-chiffrages"
@@ -172,7 +172,7 @@
 
     {
         "titre": "Résidence Jeune's AKTIFS",
-        "description": "Métrés et chiffrage Gros-Oeuvre",
+        "description": "Métrés et chiffrage Gros œuvre",
         "image": "assets/medias/portfolio/JeunesAktifsTarbes.webp",
         "adresse": "51 rue François Marques - 65000 TARBES",
         "surface": "Surface SHOB : 2 100 m²",
